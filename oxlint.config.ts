@@ -6,4 +6,5 @@ import vitest from "ultracite/oxlint/vitest";
 
 export default defineConfig({
     extends: [core, react, remix, vitest],
+    ignorePatterns: [".agents/**", "**/routeTree.gen.ts"],
 });
