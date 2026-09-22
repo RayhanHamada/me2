@@ -30,8 +30,13 @@ export interface LinkChannel {
     name: string;
     url: string;
     blurb: string;
-    /** Optional iframe widget src; rendered inline instead of a card link. */
-    embed?: string;
+}
+
+export interface EmbeddedChannel {
+    kind: "embed";
+    name: string;
+    /** Third-party payment widget URL, rendered inline in the channel grid. */
+    src: string;
 }
 
 export interface AddressChannel {
@@ -43,7 +48,7 @@ export interface AddressChannel {
     blurb: string;
 }
 
-export type DonationChannel = LinkChannel | AddressChannel;
+export type DonationChannel = LinkChannel | EmbeddedChannel | AddressChannel;
 
 export const DONATION_CHANNELS: DonationChannel[] = [
     {

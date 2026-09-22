@@ -1,9 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Check, Copy, ExternalLink, Heart } from "lucide-react";
-import { Fragment, useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
-import type { AddressChannel, LinkChannel } from "@/lib/constants";
+import type {
+    AddressChannel,
+    DonationChannel,
+    LinkChannel,
+} from "@/lib/constants";
 import { DONATE_PAGE, DONATION_CHANNELS } from "@/lib/constants";
+
+type Fire = (x: number, y: number) => void;
 
 const CONFETTI_COLORS = [
     "#f5c518",
@@ -85,7 +91,7 @@ const useConfetti = (reducedMotion: boolean) => {
 
 interface LinkChannelCardProps {
     channel: LinkChannel;
-    fire: (x: number, y: number) => void;
+    fire: Fire;
 }
 
 const LinkChannelCard = ({ channel, fire }: LinkChannelCardProps) => {
@@ -93,17 +99,6 @@ const LinkChannelCard = ({ channel, fire }: LinkChannelCardProps) => {
         const rect = event.currentTarget.getBoundingClientRect();
         fire(rect.left + rect.width / 2, rect.top + rect.height / 2);
     };
-
-    if (channel.embed) {
-        return (
-            <iframe
-                className="w-full rounded-xl border-none bg-[#f9f9f9] p-1"
-                height="712"
-                src={channel.embed}
-                title={channel.name}
-            />
-        );
-    }
 
     return (
         <a
@@ -130,7 +125,7 @@ const LinkChannelCard = ({ channel, fire }: LinkChannelCardProps) => {
 
 interface AddressChannelCardProps {
     channel: AddressChannel;
-    fire: (x: number, y: number) => void;
+    fire: Fire;
 }
 
 const AddressChannelCard = ({ channel, fire }: AddressChannelCardProps) => {
@@ -205,15 +200,44 @@ const AddressChannelCard = ({ channel, fire }: AddressChannelCardProps) => {
     );
 };
 
-const DONATION_INNER = {
-    address: (
-        channel: AddressChannel,
-        fire: (x: number, y: number) => void
-    ) => <AddressChannelCard channel={channel} fire={fire} />,
-    link: (channel: LinkChannel, fire: (x: number, y: number) => void) => (
-        <LinkChannelCard channel={channel} fire={fire} />
-    ),
-} as const;
+const renderChannel = (channel: DonationChannel, fire: Fire) => {
+    switch (channel.kind) {
+        case "link": {
+            return (
+                <LinkChannelCard
+                    channel={channel}
+                    fire={fire}
+                    key={channel.name}
+                />
+            );
+        }
+        case "embed": {
+            return (
+                <iframe
+                    className="w-full rounded-xl border-none bg-[#f9f9f9] p-1"
+                    height="712"
+                    key={channel.name}
+                    sandbox="allow-scripts"
+                    src={channel.src}
+                    title={channel.name}
+                />
+            );
+        }
+        case "address": {
+            return (
+                <AddressChannelCard
+                    channel={channel}
+                    fire={fire}
+                    key={channel.name}
+                />
+            );
+        }
+        default: {
+            const exhaustive: never = channel;
+            return exhaustive;
+        }
+    }
+};
 
 const DonatePage = () => {
     const reducedMotion = usePrefersReducedMotion();
@@ -251,11 +275,9 @@ const DonatePage = () => {
             <p className="donation-tagline">{DONATE_PAGE.tagline}</p>
 
             <div className="donation-channel-grid">
-                {DONATION_CHANNELS.map((channel) => (
-                    <Fragment key={channel.name}>
-                        {DONATION_INNER[channel.kind](channel, fire)}
-                    </Fragment>
-                ))}
+                {DONATION_CHANNELS.map((channel) =>
+                    renderChannel(channel, fire)
+                )}
             </div>
 
             <p className="donation-footnote">

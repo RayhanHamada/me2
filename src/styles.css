@@ -16,6 +16,61 @@ body {
     @apply mb-2 font-mono text-sm text-neutral-400 md:text-base;
 }
 
+.home-prompt {
+    @apply font-mono text-sm text-neutral-400 md:text-base;
+}
+
+.home-avatar {
+    @apply h-28 w-28 rounded-full border-2 border-white/15 shadow-lg shadow-black/40 md:h-44 md:w-44;
+
+    animation: home-float 6s ease-in-out infinite;
+}
+
+.home-avatar:hover {
+    @apply border-emerald-400/60;
+
+    animation-play-state: paused;
+}
+
+.home-name {
+    @apply font-bold text-white text-2xl md:text-4xl;
+}
+
+.home-roles {
+    @apply text-xs text-neutral-400 md:text-base;
+}
+
+.home-role-sep {
+    @apply mx-1 text-emerald-400;
+}
+
+.home-icon-card {
+    @apply flex size-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-white/30 hover:bg-white/10 md:size-12;
+}
+
+.home-icon-card:hover {
+    @apply border-emerald-400/50 text-emerald-300;
+}
+
+.home-link-card {
+    @apply rounded-xl border border-white/10 bg-white/5 px-4 py-3 font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-white/30 hover:bg-white/10;
+}
+
+.home-link-card:hover {
+    @apply border-emerald-400/50 text-emerald-300;
+}
+
+@keyframes home-float {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
 .donation-prompt-symbol {
     @apply mr-2 text-emerald-400;
 }
@@ -132,5 +187,9 @@ body {
 
     .donation-card {
         transition: none;
+    }
+
+    .home-avatar {
+        animation: none;
     }
 }
