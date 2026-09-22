@@ -30,6 +30,8 @@ export interface LinkChannel {
     name: string;
     url: string;
     blurb: string;
+    /** Optional iframe widget src; rendered inline instead of a card link. */
+    embed?: string;
 }
 
 export interface AddressChannel {
@@ -54,15 +56,7 @@ export const DONATION_CHANNELS: DonationChannel[] = [
         blurb: "Buy me a coffee, no account needed",
         kind: "link",
         name: "Ko-fi",
-        // PLACEHOLDER: swap with your real Ko-fi page
-        url: "https://ko-fi.com/yourname",
-    },
-    {
-        blurb: "Support lokal, e-wallet friendly",
-        kind: "link",
-        name: "Trakteer",
-        // PLACEHOLDER: swap with your real Trakteer page
-        url: "https://trakteer.id/yourname",
+        url: "https://ko-fi.com/J3J13V9O7",
     },
     {
         address: "bc1qyqg8yz8jansp7kt2t8r8h6gwyah8m3swmffs3w",
@@ -82,7 +76,7 @@ export const DONATION_CHANNELS: DonationChannel[] = [
     },
     {
         address: "59pg2v1jbtxY1JhGobp2z9Tizf8KNmc2czkcqWSXEykC",
-        blurb: "Fast, cheap, and it lands directly",
+        blurb: "Fast and cheap, straight to my wallet",
         glyph: "◎",
         kind: "address",
         name: "Solana",
@@ -93,5 +87,5 @@ export const DONATION_CHANNELS: DonationChannel[] = [
 export const DONATE_PAGE = {
     backLabel: "cd ~/",
     headline: "~/donate",
-    tagline: "If my code made your day easier, a coffee funds the next one.",
+    tagline: "Be the reason I say “fuck it, we ball.”",
 };

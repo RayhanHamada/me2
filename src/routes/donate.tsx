@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Heart, ExternalLink, Copy, Check } from "lucide-react";
+import { Check, Copy, ExternalLink, Heart } from "lucide-react";
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 
-import { DONATION_CHANNELS, DONATE_PAGE } from "@/lib/constants";
 import type { AddressChannel, LinkChannel } from "@/lib/constants";
+import { DONATE_PAGE, DONATION_CHANNELS } from "@/lib/constants";
 
 const CONFETTI_COLORS = [
     "#f5c518",
@@ -93,6 +93,17 @@ const LinkChannelCard = ({ channel, fire }: LinkChannelCardProps) => {
         const rect = event.currentTarget.getBoundingClientRect();
         fire(rect.left + rect.width / 2, rect.top + rect.height / 2);
     };
+
+    if (channel.embed) {
+        return (
+            <iframe
+                className="w-full rounded-xl border-none bg-[#f9f9f9] p-1"
+                height="712"
+                src={channel.embed}
+                title={channel.name}
+            />
+        );
+    }
 
     return (
         <a
@@ -248,7 +259,7 @@ const DonatePage = () => {
             </div>
 
             <p className="donation-footnote">
-                Every channel above lands directly in my hands. Terima kasih!
+                Every channel above goes straight to me. Terima kasih!
             </p>
 
             <Link className="donation-back-link" to="/">
