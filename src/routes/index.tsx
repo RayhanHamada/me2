@@ -37,6 +37,12 @@ const App = () => (
                 ))}
             </div>
             <a
+                className="block font-semibold text-white underline-offset-4 hover:underline"
+                href="/donate"
+            >
+                ☕ Buy me a coffee
+            </a>
+            <a
                 className="block animate-bounce font-bold underline-offset-4 hover:underline md:hidden"
                 href="/cv"
                 rel="noreferrer"
