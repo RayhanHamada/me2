@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DonateRouteImport } from './routes/donate'
+import { Route as InstallRouteImport } from './routes/install'
 import { Route as MyToolsRouteImport } from './routes/my-tools'
 
 const IndexRoute = IndexRouteImport.update({
@@ -23,6 +24,11 @@ const DonateRoute = DonateRouteImport.update({
   path: '/donate',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InstallRoute = InstallRouteImport.update({
+  id: '/install',
+  path: '/install',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MyToolsRoute = MyToolsRouteImport.update({
   id: '/my-tools',
   path: '/my-tools',
@@ -32,30 +38,34 @@ const MyToolsRoute = MyToolsRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/donate': typeof DonateRoute
+  '/install': typeof InstallRoute
   '/my-tools': typeof MyToolsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/donate': typeof DonateRoute
+  '/install': typeof InstallRoute
   '/my-tools': typeof MyToolsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/donate': typeof DonateRoute
+  '/install': typeof InstallRoute
   '/my-tools': typeof MyToolsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/donate' | '/my-tools'
+  fullPaths: '/' | '/donate' | '/install' | '/my-tools'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/donate' | '/my-tools'
-  id: '__root__' | '/' | '/donate' | '/my-tools'
+  to: '/' | '/donate' | '/install' | '/my-tools'
+  id: '__root__' | '/' | '/donate' | '/install' | '/my-tools'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DonateRoute: typeof DonateRoute
+  InstallRoute: typeof InstallRoute
   MyToolsRoute: typeof MyToolsRoute
 }
 
@@ -75,6 +85,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DonateRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/install': {
+      id: '/install'
+      path: '/install'
+      fullPath: '/install'
+      preLoaderRoute: typeof InstallRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/my-tools': {
       id: '/my-tools'
       path: '/my-tools'
@@ -88,6 +105,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DonateRoute: DonateRoute,
+  InstallRoute: InstallRoute,
   MyToolsRoute: MyToolsRoute,
 }
 export const routeTree = rootRouteImport
