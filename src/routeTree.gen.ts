@@ -13,6 +13,12 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as DonateRouteImport } from './routes/donate'
 import { Route as InstallRouteImport } from './routes/install'
 import { Route as MyToolsRouteImport } from './routes/my-tools'
+import { Route as ProjectsRouteImport } from './routes/projects'
+import { Route as ProjectsDjavacoalIndonesiaRouteImport } from './routes/projects_.djavacoal-indonesia'
+import { Route as ProjectsIfocusMobileRouteImport } from './routes/projects_.ifocus-mobile'
+import { Route as ProjectsLubisSantosaPartnersRouteImport } from './routes/projects_.lubis-santosa-partners'
+import { Route as ProjectsNusaDataMarketplaceRouteImport } from './routes/projects_.nusa-data-marketplace'
+import { Route as ProjectsTemanBumilRouteImport } from './routes/projects_.teman-bumil'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,18 +40,63 @@ const MyToolsRoute = MyToolsRouteImport.update({
   path: '/my-tools',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProjectsRoute = ProjectsRouteImport.update({
+  id: '/projects',
+  path: '/projects',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjectsDjavacoalIndonesiaRoute =
+  ProjectsDjavacoalIndonesiaRouteImport.update({
+    id: '/projects_/djavacoal-indonesia',
+    path: '/projects/djavacoal-indonesia',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProjectsIfocusMobileRoute = ProjectsIfocusMobileRouteImport.update({
+  id: '/projects_/ifocus-mobile',
+  path: '/projects/ifocus-mobile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjectsLubisSantosaPartnersRoute =
+  ProjectsLubisSantosaPartnersRouteImport.update({
+    id: '/projects_/lubis-santosa-partners',
+    path: '/projects/lubis-santosa-partners',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProjectsNusaDataMarketplaceRoute =
+  ProjectsNusaDataMarketplaceRouteImport.update({
+    id: '/projects_/nusa-data-marketplace',
+    path: '/projects/nusa-data-marketplace',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProjectsTemanBumilRoute = ProjectsTemanBumilRouteImport.update({
+  id: '/projects_/teman-bumil',
+  path: '/projects/teman-bumil',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/donate': typeof DonateRoute
   '/install': typeof InstallRoute
   '/my-tools': typeof MyToolsRoute
+  '/projects': typeof ProjectsRoute
+  '/projects/djavacoal-indonesia': typeof ProjectsDjavacoalIndonesiaRoute
+  '/projects/ifocus-mobile': typeof ProjectsIfocusMobileRoute
+  '/projects/lubis-santosa-partners': typeof ProjectsLubisSantosaPartnersRoute
+  '/projects/nusa-data-marketplace': typeof ProjectsNusaDataMarketplaceRoute
+  '/projects/teman-bumil': typeof ProjectsTemanBumilRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/donate': typeof DonateRoute
   '/install': typeof InstallRoute
   '/my-tools': typeof MyToolsRoute
+  '/projects': typeof ProjectsRoute
+  '/projects/djavacoal-indonesia': typeof ProjectsDjavacoalIndonesiaRoute
+  '/projects/ifocus-mobile': typeof ProjectsIfocusMobileRoute
+  '/projects/lubis-santosa-partners': typeof ProjectsLubisSantosaPartnersRoute
+  '/projects/nusa-data-marketplace': typeof ProjectsNusaDataMarketplaceRoute
+  '/projects/teman-bumil': typeof ProjectsTemanBumilRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,13 +104,50 @@ export interface FileRoutesById {
   '/donate': typeof DonateRoute
   '/install': typeof InstallRoute
   '/my-tools': typeof MyToolsRoute
+  '/projects': typeof ProjectsRoute
+  '/projects_/djavacoal-indonesia': typeof ProjectsDjavacoalIndonesiaRoute
+  '/projects_/ifocus-mobile': typeof ProjectsIfocusMobileRoute
+  '/projects_/lubis-santosa-partners': typeof ProjectsLubisSantosaPartnersRoute
+  '/projects_/nusa-data-marketplace': typeof ProjectsNusaDataMarketplaceRoute
+  '/projects_/teman-bumil': typeof ProjectsTemanBumilRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/donate' | '/install' | '/my-tools'
+  fullPaths:
+    | '/'
+    | '/donate'
+    | '/install'
+    | '/my-tools'
+    | '/projects'
+    | '/projects/djavacoal-indonesia'
+    | '/projects/ifocus-mobile'
+    | '/projects/lubis-santosa-partners'
+    | '/projects/nusa-data-marketplace'
+    | '/projects/teman-bumil'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/donate' | '/install' | '/my-tools'
-  id: '__root__' | '/' | '/donate' | '/install' | '/my-tools'
+  to:
+    | '/'
+    | '/donate'
+    | '/install'
+    | '/my-tools'
+    | '/projects'
+    | '/projects/djavacoal-indonesia'
+    | '/projects/ifocus-mobile'
+    | '/projects/lubis-santosa-partners'
+    | '/projects/nusa-data-marketplace'
+    | '/projects/teman-bumil'
+  id:
+    | '__root__'
+    | '/'
+    | '/donate'
+    | '/install'
+    | '/my-tools'
+    | '/projects'
+    | '/projects_/djavacoal-indonesia'
+    | '/projects_/ifocus-mobile'
+    | '/projects_/lubis-santosa-partners'
+    | '/projects_/nusa-data-marketplace'
+    | '/projects_/teman-bumil'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -67,6 +155,12 @@ export interface RootRouteChildren {
   DonateRoute: typeof DonateRoute
   InstallRoute: typeof InstallRoute
   MyToolsRoute: typeof MyToolsRoute
+  ProjectsRoute: typeof ProjectsRoute
+  ProjectsDjavacoalIndonesiaRoute: typeof ProjectsDjavacoalIndonesiaRoute
+  ProjectsIfocusMobileRoute: typeof ProjectsIfocusMobileRoute
+  ProjectsLubisSantosaPartnersRoute: typeof ProjectsLubisSantosaPartnersRoute
+  ProjectsNusaDataMarketplaceRoute: typeof ProjectsNusaDataMarketplaceRoute
+  ProjectsTemanBumilRoute: typeof ProjectsTemanBumilRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -99,6 +193,48 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MyToolsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projects': {
+      id: '/projects'
+      path: '/projects'
+      fullPath: '/projects'
+      preLoaderRoute: typeof ProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects_/djavacoal-indonesia': {
+      id: '/projects_/djavacoal-indonesia'
+      path: '/projects/djavacoal-indonesia'
+      fullPath: '/projects/djavacoal-indonesia'
+      preLoaderRoute: typeof ProjectsDjavacoalIndonesiaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects_/ifocus-mobile': {
+      id: '/projects_/ifocus-mobile'
+      path: '/projects/ifocus-mobile'
+      fullPath: '/projects/ifocus-mobile'
+      preLoaderRoute: typeof ProjectsIfocusMobileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects_/lubis-santosa-partners': {
+      id: '/projects_/lubis-santosa-partners'
+      path: '/projects/lubis-santosa-partners'
+      fullPath: '/projects/lubis-santosa-partners'
+      preLoaderRoute: typeof ProjectsLubisSantosaPartnersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects_/nusa-data-marketplace': {
+      id: '/projects_/nusa-data-marketplace'
+      path: '/projects/nusa-data-marketplace'
+      fullPath: '/projects/nusa-data-marketplace'
+      preLoaderRoute: typeof ProjectsNusaDataMarketplaceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects_/teman-bumil': {
+      id: '/projects_/teman-bumil'
+      path: '/projects/teman-bumil'
+      fullPath: '/projects/teman-bumil'
+      preLoaderRoute: typeof ProjectsTemanBumilRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -107,6 +243,12 @@ const rootRouteChildren: RootRouteChildren = {
   DonateRoute: DonateRoute,
   InstallRoute: InstallRoute,
   MyToolsRoute: MyToolsRoute,
+  ProjectsRoute: ProjectsRoute,
+  ProjectsDjavacoalIndonesiaRoute: ProjectsDjavacoalIndonesiaRoute,
+  ProjectsIfocusMobileRoute: ProjectsIfocusMobileRoute,
+  ProjectsLubisSantosaPartnersRoute: ProjectsLubisSantosaPartnersRoute,
+  ProjectsNusaDataMarketplaceRoute: ProjectsNusaDataMarketplaceRoute,
+  ProjectsTemanBumilRoute: ProjectsTemanBumilRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

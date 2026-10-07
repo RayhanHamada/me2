@@ -1,6 +1,6 @@
 # me2
 
-Personal website of Muhammad Rayhan Hamada Budiman. Single-context personal site with a donation page presenting the owner's support channels and a tools page listing the development tools the owner uses.
+Personal website of Muhammad Rayhan Hamada Budiman. Single-context personal site with a donation page presenting the owner's support channels, a tools page listing the development tools the owner uses, and a projects page listing the owner's projects, each with its own themed page on this site.
 
 ## Language
 
@@ -25,3 +25,11 @@ Personal website of Muhammad Rayhan Hamada Budiman. Single-context personal site
 **Repository Link**: A tool link that points at the tool's source repository, where its code lives. _Avoid_: GitHub link, source link
 
 **Page Link**: A tool link that points at the tool's own page — its homepage, documentation, or profile. _Avoid_: site, website
+
+### Projects
+
+**Project**: Something the owner built and shipped, listed by name on the projects page. Every project has its own page on this site and one public destination where it can be seen. _Avoid_: work, portfolio piece, case study
+
+**Project Page**: A project's own page on this site, presenting that project's description, brand and design material, themed in the project's accent colour and wordmark. _Avoid_: detail page, case study
+
+**Project Theme**: The accent colour and monogram that theme a project page, so each project reads as its own brand. _Avoid_: skin, style, palette

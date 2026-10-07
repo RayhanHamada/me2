@@ -215,6 +215,168 @@ body {
     @apply text-emerald-300;
 }
 
+.projects-list {
+    @apply mt-10 flex w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-white/10;
+}
+
+.projects-list > li + li {
+    @apply border-t border-white/10;
+}
+
+.projects-row {
+    @apply flex items-center gap-4 px-4 py-3.5 transition-colors duration-200;
+
+    animation: tools-rise 0.5s ease-out backwards;
+    text-decoration: none;
+}
+
+.projects-row:hover {
+    @apply bg-white/10;
+}
+
+.projects-row:active {
+    @apply bg-white/15;
+}
+
+.projects-index {
+    @apply font-mono text-xs text-neutral-500;
+}
+
+.projects-name {
+    @apply min-w-0 flex-1 truncate font-semibold text-white;
+}
+
+.projects-meta {
+    @apply inline-flex shrink-0 items-center gap-1.5 font-mono text-[11px] text-neutral-500 transition-colors duration-200;
+}
+
+.projects-row:hover .projects-meta {
+    @apply text-emerald-300;
+}
+
+/* Project pages — one block per project template, each free to diverge. */
+
+.project-page {
+    @apply flex w-full flex-col items-center px-5 pt-12 pb-20 md:pt-20;
+}
+
+.project-hero {
+    @apply mt-2 flex flex-col items-center gap-3 text-center;
+}
+
+.project-monogram {
+    @apply flex size-16 items-center justify-center rounded-2xl font-mono text-xl font-bold md:size-20 md:text-2xl;
+
+    background-color: color-mix(
+        in srgb,
+        var(--project-accent) 14%,
+        transparent
+    );
+    border: 1px solid color-mix(in srgb, var(--project-accent) 35%, transparent);
+    color: var(--project-accent);
+}
+
+.project-name {
+    @apply max-w-2xl text-center text-3xl font-bold text-white md:text-4xl;
+}
+
+.project-kicker {
+    @apply font-mono text-xs tracking-widest uppercase;
+
+    color: var(--project-accent);
+}
+
+.project-description {
+    @apply mt-8 max-w-xl text-center text-sm leading-relaxed text-neutral-300 md:text-base;
+}
+
+.project-tags {
+    @apply mt-6 flex flex-wrap justify-center gap-2;
+}
+
+.project-tag {
+    @apply rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-[11px] text-neutral-400;
+}
+
+.project-visit {
+    @apply mt-8 inline-flex items-center gap-2 rounded-xl border px-4 py-3 font-semibold transition-all duration-200;
+
+    border-color: color-mix(in srgb, var(--project-accent) 40%, transparent);
+    color: var(--project-accent);
+    text-decoration: none;
+}
+
+.project-visit:hover {
+    @apply -translate-y-0.5;
+
+    background-color: color-mix(
+        in srgb,
+        var(--project-accent) 12%,
+        transparent
+    );
+    border-color: color-mix(in srgb, var(--project-accent) 70%, transparent);
+}
+
+.project-brand {
+    @apply mt-14 w-full max-w-xl;
+}
+
+.project-brand-title {
+    @apply mb-4 flex items-center gap-3 font-mono text-xs font-semibold tracking-widest text-neutral-300 uppercase;
+}
+
+.project-brand-hash {
+    color: var(--project-accent);
+}
+
+.project-brand-title::after {
+    content: "";
+
+    @apply h-px flex-1 bg-white/10;
+}
+
+.project-brand-body {
+    @apply flex items-start gap-4 rounded-xl border border-white/10 bg-white/5 px-4 py-4;
+}
+
+.project-swatch {
+    @apply size-10 shrink-0 rounded-lg;
+
+    background-color: var(--project-accent);
+}
+
+.project-brand-note {
+    @apply text-xs leading-relaxed text-neutral-400;
+}
+
+.project-page--djavacoal-indonesia .project-monogram {
+    @apply rounded-lg;
+}
+
+.project-page--ifocus-mobile .project-monogram {
+    @apply rounded-full;
+}
+
+.project-page--lubis-santosa-partners .project-monogram {
+    @apply rounded-sm;
+}
+
+.project-page--lubis-santosa-partners .project-name {
+    @apply font-serif;
+}
+
+.project-page--nusa-data-marketplace .project-monogram {
+    @apply rounded-none;
+}
+
+.project-page--nusa-data-marketplace .project-name {
+    @apply font-mono text-2xl tracking-tight uppercase md:text-3xl;
+}
+
+.project-page--teman-bumil .project-kicker {
+    @apply rounded-full border border-white/10 px-3 py-1;
+}
+
 @keyframes tools-rise {
     from {
         opacity: 0;
@@ -261,10 +423,12 @@ body {
         animation: none;
     }
 
-    .donation-card {
+    .donation-card,
+    .project-visit {
         transition: none;
     }
 
+    .projects-row,
     .tools-card {
         animation: none;
     }

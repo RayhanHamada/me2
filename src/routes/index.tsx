@@ -45,6 +45,9 @@ const App = () => (
             >
                 My CV
             </a>
+            <a className="home-link-card" href="/projects">
+                📁 Projects
+            </a>
             <a className="home-link-card" href="/my-tools">
                 🛠️ My tools
             </a>
