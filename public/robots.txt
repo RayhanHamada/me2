@@ -1,3 +1,6 @@
 # https://www.robotstxt.org/robotstxt.html
 User-agent: *
 Disallow:
+
+# Mirrors SITE_URL in src/lib/seo.ts.
+Sitemap: https://rayhanhamada.my.id/sitemap.xml

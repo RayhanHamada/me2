@@ -2,7 +2,7 @@ import { TanStackDevtools } from "@tanstack/react-devtools";
 import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 
-import { avatarURL } from "@/lib/constants";
+import { siteHead } from "@/lib/seo";
 
 import appCss from "../styles.css?url";
 
@@ -32,39 +32,15 @@ const RootDocument = ({ children }: { children: React.ReactNode }) => (
 );
 
 export const Route = createRootRoute({
-    head: () => ({
-        links: [
-            {
-                href: appCss,
-                rel: "stylesheet",
-            },
-            {
-                href: avatarURL,
-                rel: "icon",
-            },
-        ],
-        meta: [
-            {
-                charSet: "utf-8",
-            },
-            {
-                content: "width=device-width, initial-scale=1",
-                name: "viewport",
-            },
-            {
-                title: "Rayhan Hamada",
-            },
-            {
-                content: "Rayhan Hamada",
-                name: "title",
-            },
-            {
-                content:
-                    "Personal website of Muhammad Rayhan Hamada Budiman. Full-stack developer, open-source enthusiast, and lifelong learner.",
-                name: "description",
-            },
-        ],
-    }),
+    head: () => {
+        const { links, meta, scripts } = siteHead();
+
+        return {
+            links: [{ href: appCss, rel: "stylesheet" }, ...links],
+            meta,
+            scripts,
+        };
+    },
 
     shellComponent: RootDocument,
 });

@@ -3,6 +3,10 @@ import { GitBranch, Globe } from "lucide-react";
 
 import type { Tool } from "@/lib/constants";
 import { TOOL_CATEGORIES, TOOLS_PAGE } from "@/lib/constants";
+import { pageHead, SITE_NAME } from "@/lib/seo";
+
+const TOOLS_DESCRIPTION =
+    "The development tools and stack Rayhan Hamada reaches for every day, from React and TanStack to Postgres, Docker and Cloudflare Workers.";
 
 /** Strip protocol and a leading `www.` so the link reads like a path. */
 const hostOf = (url: string) => new URL(url).hostname.replace("www.", "");
@@ -101,14 +105,10 @@ const MyToolsPage = () => (
 
 export const Route = createFileRoute("/my-tools")({
     component: MyToolsPage,
-    head: () => ({
-        meta: [
-            { title: "Tools · Rayhan Hamada" },
-            {
-                content:
-                    "The development tools and stack Rayhan Hamada reaches for every day.",
-                name: "description",
-            },
-        ],
-    }),
+    head: () =>
+        pageHead({
+            description: TOOLS_DESCRIPTION,
+            path: "/my-tools",
+            title: `Tools I Use · ${SITE_NAME}`,
+        }),
 });

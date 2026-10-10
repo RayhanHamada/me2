@@ -230,7 +230,8 @@ body {
     text-decoration: none;
 }
 
-.projects-row:hover {
+.projects-row:hover,
+.projects-row:focus-within {
     @apply bg-white/10;
 }
 

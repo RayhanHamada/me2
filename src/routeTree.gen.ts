@@ -14,6 +14,7 @@ import { Route as DonateRouteImport } from './routes/donate'
 import { Route as InstallRouteImport } from './routes/install'
 import { Route as MyToolsRouteImport } from './routes/my-tools'
 import { Route as ProjectsRouteImport } from './routes/projects'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ProjectsDjavacoalIndonesiaRouteImport } from './routes/projects_.djavacoal-indonesia'
 import { Route as ProjectsIfocusMobileRouteImport } from './routes/projects_.ifocus-mobile'
 import { Route as ProjectsLubisSantosaPartnersRouteImport } from './routes/projects_.lubis-santosa-partners'
@@ -43,6 +44,11 @@ const MyToolsRoute = MyToolsRouteImport.update({
 const ProjectsRoute = ProjectsRouteImport.update({
   id: '/projects',
   path: '/projects',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProjectsDjavacoalIndonesiaRoute =
@@ -80,6 +86,7 @@ export interface FileRoutesByFullPath {
   '/install': typeof InstallRoute
   '/my-tools': typeof MyToolsRoute
   '/projects': typeof ProjectsRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/projects/djavacoal-indonesia': typeof ProjectsDjavacoalIndonesiaRoute
   '/projects/ifocus-mobile': typeof ProjectsIfocusMobileRoute
   '/projects/lubis-santosa-partners': typeof ProjectsLubisSantosaPartnersRoute
@@ -92,6 +99,7 @@ export interface FileRoutesByTo {
   '/install': typeof InstallRoute
   '/my-tools': typeof MyToolsRoute
   '/projects': typeof ProjectsRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/projects/djavacoal-indonesia': typeof ProjectsDjavacoalIndonesiaRoute
   '/projects/ifocus-mobile': typeof ProjectsIfocusMobileRoute
   '/projects/lubis-santosa-partners': typeof ProjectsLubisSantosaPartnersRoute
@@ -105,6 +113,7 @@ export interface FileRoutesById {
   '/install': typeof InstallRoute
   '/my-tools': typeof MyToolsRoute
   '/projects': typeof ProjectsRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/projects_/djavacoal-indonesia': typeof ProjectsDjavacoalIndonesiaRoute
   '/projects_/ifocus-mobile': typeof ProjectsIfocusMobileRoute
   '/projects_/lubis-santosa-partners': typeof ProjectsLubisSantosaPartnersRoute
@@ -119,6 +128,7 @@ export interface FileRouteTypes {
     | '/install'
     | '/my-tools'
     | '/projects'
+    | '/sitemap.xml'
     | '/projects/djavacoal-indonesia'
     | '/projects/ifocus-mobile'
     | '/projects/lubis-santosa-partners'
@@ -131,6 +141,7 @@ export interface FileRouteTypes {
     | '/install'
     | '/my-tools'
     | '/projects'
+    | '/sitemap.xml'
     | '/projects/djavacoal-indonesia'
     | '/projects/ifocus-mobile'
     | '/projects/lubis-santosa-partners'
@@ -143,6 +154,7 @@ export interface FileRouteTypes {
     | '/install'
     | '/my-tools'
     | '/projects'
+    | '/sitemap.xml'
     | '/projects_/djavacoal-indonesia'
     | '/projects_/ifocus-mobile'
     | '/projects_/lubis-santosa-partners'
@@ -156,6 +168,7 @@ export interface RootRouteChildren {
   InstallRoute: typeof InstallRoute
   MyToolsRoute: typeof MyToolsRoute
   ProjectsRoute: typeof ProjectsRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ProjectsDjavacoalIndonesiaRoute: typeof ProjectsDjavacoalIndonesiaRoute
   ProjectsIfocusMobileRoute: typeof ProjectsIfocusMobileRoute
   ProjectsLubisSantosaPartnersRoute: typeof ProjectsLubisSantosaPartnersRoute
@@ -198,6 +211,13 @@ declare module '@tanstack/react-router' {
       path: '/projects'
       fullPath: '/projects'
       preLoaderRoute: typeof ProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/projects_/djavacoal-indonesia': {
@@ -244,6 +264,7 @@ const rootRouteChildren: RootRouteChildren = {
   InstallRoute: InstallRoute,
   MyToolsRoute: MyToolsRoute,
   ProjectsRoute: ProjectsRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   ProjectsDjavacoalIndonesiaRoute: ProjectsDjavacoalIndonesiaRoute,
   ProjectsIfocusMobileRoute: ProjectsIfocusMobileRoute,
   ProjectsLubisSantosaPartnersRoute: ProjectsLubisSantosaPartnersRoute,

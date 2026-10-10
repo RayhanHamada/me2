@@ -3,6 +3,10 @@ import { ExternalLink } from "lucide-react";
 
 import type { Project } from "@/lib/constants";
 import { PROJECTS, PROJECTS_PAGE } from "@/lib/constants";
+import { pageHead, projectsStructuredData, SITE_NAME } from "@/lib/seo";
+
+const PROJECTS_DESCRIPTION =
+    "Software projects Rayhan Hamada has built and shipped: company profile websites, field-force mobile apps, and a national data marketplace.";
 
 interface ProjectRowProps {
     index: number;
@@ -11,9 +15,11 @@ interface ProjectRowProps {
 
 const ProjectRow = ({ index, project }: ProjectRowProps) => (
     <li>
+        {/* One link per row, to the project's live destination: the whole row
+            is the target, so nothing inert looks clickable. */}
         <a
             className="projects-row"
-            href={project.url}
+            href={project.destination}
             rel="noreferrer noopener"
             style={{ animationDelay: `${index * 45}ms` }}
             target="_blank"
@@ -24,7 +30,7 @@ const ProjectRow = ({ index, project }: ProjectRowProps) => (
             <span className="projects-name">{project.name}</span>
             <span className="projects-meta">
                 {/* Host only — protocol and a leading `www.` read as noise. */}
-                {new URL(project.url).hostname.replace("www.", "")}
+                {new URL(project.destination).hostname.replace("www.", "")}
                 <ExternalLink aria-hidden="true" className="size-3.5" />
             </span>
         </a>
@@ -64,14 +70,11 @@ const ProjectsPage = () => (
 
 export const Route = createFileRoute("/projects")({
     component: ProjectsPage,
-    head: () => ({
-        meta: [
-            { title: "Projects · Rayhan Hamada" },
-            {
-                content:
-                    "Software projects built and shipped by Rayhan Hamada.",
-                name: "description",
-            },
-        ],
-    }),
+    head: () =>
+        pageHead({
+            description: PROJECTS_DESCRIPTION,
+            path: "/projects",
+            structuredData: projectsStructuredData(PROJECTS_DESCRIPTION),
+            title: `Projects · ${SITE_NAME}`,
+        }),
 });

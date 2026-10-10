@@ -12,6 +12,8 @@ export const Route = createFileRoute("/install")({
                     headers: {
                         "cache-control": "public, max-age=300",
                         "content-type": "text/plain; charset=utf-8",
+                        // A shell script has no business in a search index.
+                        "x-robots-tag": "noindex, nofollow",
                     },
                 }),
         },

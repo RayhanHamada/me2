@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ExternalLink } from "lucide-react";
 
 import { projectBySlug } from "@/lib/constants";
+import { pageHead, projectStructuredData, SITE_NAME } from "@/lib/seo";
 
 const project = projectBySlug("djavacoal-indonesia");
 
@@ -40,11 +41,11 @@ const DjavacoalPage = () => (
 
         <a
             className="project-visit"
-            href={project.url}
+            href={project.destination}
             rel="noreferrer noopener"
             target="_blank"
         >
-            {new URL(project.url).hostname.replace("www.", "")}
+            {new URL(project.destination).hostname.replace("www.", "")}
             <ExternalLink aria-hidden="true" className="size-4" />
         </a>
 
@@ -72,10 +73,11 @@ const DjavacoalPage = () => (
 
 export const Route = createFileRoute("/projects_/djavacoal-indonesia")({
     component: DjavacoalPage,
-    head: () => ({
-        meta: [
-            { title: `${project.name} · Rayhan Hamada` },
-            { content: project.description, name: "description" },
-        ],
-    }),
+    head: () =>
+        pageHead({
+            description: project.description,
+            path: `/projects/${project.slug}`,
+            structuredData: projectStructuredData(project),
+            title: `${project.name} · ${SITE_NAME}`,
+        }),
 });

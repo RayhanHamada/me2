@@ -8,6 +8,7 @@ import type {
     LinkChannel,
 } from "@/lib/constants";
 import { DONATE_PAGE, DONATION_CHANNELS } from "@/lib/constants";
+import { pageHead, SITE_NAME } from "@/lib/seo";
 
 type Fire = (x: number, y: number) => void;
 
@@ -293,14 +294,11 @@ const DonatePage = () => {
 
 export const Route = createFileRoute("/donate")({
     component: DonatePage,
-    head: () => ({
-        meta: [
-            { title: "Donate · Rayhan Hamada" },
-            {
-                content:
-                    "Support Rayhan Hamada — GitHub Sponsors, Ko-fi, Trakteer, BTC, ETH, SOL.",
-                name: "description",
-            },
-        ],
-    }),
+    head: () =>
+        pageHead({
+            description:
+                "Support Rayhan Hamada — GitHub Sponsors, Ko-fi, Trakteer, BTC, ETH, SOL.",
+            path: "/donate",
+            title: `Donate · ${SITE_NAME}`,
+        }),
 });

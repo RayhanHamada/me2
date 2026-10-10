@@ -4,10 +4,12 @@ export const links = [
     {
         link: "https://github.com/RayhanHamada",
         logo: "github/github-original",
+        name: "GitHub",
     },
     {
         link: "https://www.linkedin.com/in/muhammad-rayhan-hamada-budiman-033021194/",
         logo: "linkedin/linkedin-original",
+        name: "LinkedIn",
     },
 ].map((e) => ({
     ...e,
@@ -344,59 +346,60 @@ export interface Project {
     tags: string[];
     theme: ProjectTheme;
     /** Public destination where the project can be seen. */
-    url: string;
+    destination: string;
 }
 
 export const PROJECTS: Project[] = [
     {
         description:
             "Company profile website for CV Djavacoal Indonesia, a coconut shisha and BBQ charcoal briquette manufacturer and exporter. Built through Nirmadinata with an admin dashboard for the site's data and content, plus SEO groundwork on the company's pages.",
+        destination: "https://djavacoal.com",
         kicker: "Company profile website",
         name: "Djavacoal Indonesia",
         slug: "djavacoal-indonesia",
         tags: ["Company profile", "Admin dashboard", "SEO"],
         theme: { accent: "#f97316", monogram: "DI" },
-        url: "https://djavacoal.com",
     },
     {
         description:
             "Website for Lubis Santosa & Partners, an Indonesian law firm founded in 1986. The site presents the firm's practice groups, its partners and associates, and its publications.",
+        destination: "https://www.lsmlaw.co.id",
         kicker: "Law firm website",
         name: "Lubis Santosa & Partners Law Firm Website",
         slug: "lubis-santosa-partners",
         tags: ["Company profile"],
         theme: { accent: "#c9a227", monogram: "LSM" },
-        url: "https://www.lsmlaw.co.id",
     },
     {
         description:
             "Mobile app for Dexa's field force, letting medical representatives track and maintain medical product catalogues. Frontend work in React Native at PT GUE Ecosystem, including tracing and fixing critical issues on production devices.",
+        destination:
+            "https://play.google.com/store/apps/details?id=com.ifocus.android",
         kicker: "Field-force mobile app",
         name: "iFocus Mobile",
         slug: "ifocus-mobile",
         tags: ["React Native", "Frontend", "Production support"],
         theme: { accent: "#e11d48", monogram: "iF" },
-        url: "https://play.google.com/store/apps/details?id=com.ifocus.android",
     },
     {
         description:
             "Platform of pregnancy information and community for expecting parents. Worked across the backend and frontend in Golang and TypeScript, sliced the UI designs into React, and helped launch Teman Bumil Website 1.0, used by thousands of parents.",
+        destination: "https://www.temanbumil.com",
         kicker: "Pregnancy & parenting platform",
         name: "Teman Bumil",
         slug: "teman-bumil",
         tags: ["Golang", "TypeScript", "React"],
         theme: { accent: "#ec4899", monogram: "TB" },
-        url: "https://www.temanbumil.com",
     },
     {
         description:
             "Indonesia's first multi-industry data marketplace, where organisations source and transact datasets. Shipped features in Nuxt 2, Vue and TypeScript, and integrated the marketplace with its existing REST API services.",
+        destination: "https://akarintidata.com",
         kicker: "Data marketplace",
         name: "Nusa Data Marketplace",
         slug: "nusa-data-marketplace",
         tags: ["Nuxt 2", "Vue", "TypeScript", "REST API"],
         theme: { accent: "#0ea5e9", monogram: "ND" },
-        url: "https://akarintidata.com",
     },
 ];
 

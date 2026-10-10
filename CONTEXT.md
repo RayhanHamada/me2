@@ -1,6 +1,6 @@
 # me2
 
-Personal website of Muhammad Rayhan Hamada Budiman. Single-context personal site with a donation page presenting the owner's support channels, a tools page listing the development tools the owner uses, and a projects page listing the owner's projects, each with its own themed page on this site.
+Personal website of Muhammad Rayhan Hamada Budiman. Single-context personal site with a donation page presenting the owner's support channels, a tools page listing the development tools the owner uses, a projects page listing the owner's projects, each with its own themed page on this site, and an installer for omp.
 
 ## Language
 
@@ -28,8 +28,14 @@ Personal website of Muhammad Rayhan Hamada Budiman. Single-context personal site
 
 ### Projects
 
-**Project**: Something the owner built and shipped, listed by name on the projects page. Every project has its own page on this site and one public destination where it can be seen. _Avoid_: work, portfolio piece, case study
+**Project**: Shipped work the owner authored end to end, listed by name on the projects page. Every project has its own page on this site and exactly one Public Destination. _Avoid_: work, portfolio piece, case study
+
+**Public Destination**: The one public place a project can be seen, and it has to be live today — a site, an app listing, or a product page. It is rarely the owner's own: client work points at the client's site, employer work at the employer's product. A project with no live destination is not listed. _Avoid_: url, link, homepage
 
 **Project Page**: A project's own page on this site, presenting that project's description, brand and design material, themed in the project's accent colour and wordmark. _Avoid_: detail page, case study
 
 **Project Theme**: The accent colour and monogram that theme a project page, so each project reads as its own brand. _Avoid_: skin, style, palette
+
+### Installer
+
+**Installer**: The script this site publishes so a Debian machine can install omp in one command. omp itself lives elsewhere; the site only serves the script. _Avoid_: install page, download, bootstrap
