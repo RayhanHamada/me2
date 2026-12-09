@@ -29,10 +29,14 @@ const usePrefersReducedMotion = () => {
 
     useEffect(() => {
         const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-        const update = () => setReduced(query.matches);
+        const update = () => {
+            setReduced(query.matches);
+        };
         update();
         query.addEventListener("change", update);
-        return () => query.removeEventListener("change", update);
+        return () => {
+            query.removeEventListener("change", update);
+        };
     }, []);
 
     return reduced;
@@ -166,7 +170,9 @@ const AddressChannelCard = ({ channel, fire }: AddressChannelCardProps) => {
     return (
         <button
             className="donation-card"
-            onClick={handleCopy}
+            onClick={() => {
+                handleCopy().catch(() => null);
+            }}
             ref={buttonRef}
             type="button"
         >
