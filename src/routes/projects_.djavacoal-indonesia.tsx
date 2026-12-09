@@ -6,9 +6,9 @@ import { pageHead, projectStructuredData, SITE_NAME } from "@/lib/seo";
 
 const project = projectBySlug("djavacoal-indonesia");
 
-const themeStyle = {
+const themeStyle: React.CSSProperties & { "--project-accent": string } = {
     "--project-accent": project.theme.accent,
-} as React.CSSProperties;
+};
 
 const DjavacoalPage = () => (
     <div
