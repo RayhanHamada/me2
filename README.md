@@ -31,12 +31,11 @@ This project uses [Tailwind CSS](https://tailwindcss.com/) for styling.
 
 ## Linting & Formatting
 
-This project uses [Biome](https://biomejs.dev/) for linting and formatting. The following scripts are available:
+This project uses Vite+ (Oxlint for linting, Oxfmt for formatting, tsrs for type checking) configured in `vite.config.ts`. The following scripts are available:
 
 ```bash
-bun --bun run lint
-bun --bun run format
-bun --bun run check
+bun run check   # vp check: format, lint and type-check
+bun run fix     # vp check --fix: auto-fix formatting and safe lint issues
 ```
 
 ## Routing
