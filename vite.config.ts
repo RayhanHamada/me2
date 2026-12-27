@@ -1,4 +1,5 @@
 import ultracite from "ultracite/oxfmt";
+import astro from "ultracite/oxlint/astro";
 import core from "ultracite/oxlint/core";
 import vitest from "ultracite/oxlint/vitest";
 import { defineConfig } from "vite-plus";
@@ -15,7 +16,7 @@ const config = defineConfig({
         tabWidth: 4,
     },
     lint: {
-        extends: [core, vitest],
+        extends: [core, astro, vitest],
         env: core.env,
         ignorePatterns,
         jsPlugins: [
