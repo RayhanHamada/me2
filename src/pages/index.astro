@@ -14,6 +14,7 @@ const head = pageHead({
     structuredData: profileStructuredData(),
     title: SITE_TITLE,
 });
+head.links.push({ as: "image", href: avatarURL, rel: "preload" });
 ---
 
 <BaseLayout head={head}>
@@ -25,7 +26,10 @@ const head = pageHead({
         <img
             alt="Muhammad Rayhan Hamada Budiman"
             class="home-avatar"
+            decoding="async"
+            fetchpriority="high"
             height="200"
+            loading="eager"
             src={avatarURL}
             width="200"
         />

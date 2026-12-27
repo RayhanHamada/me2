@@ -1,7 +1,12 @@
 ---
 import BaseLayout from "@/layouts/base-layout.astro";
 import { PROJECTS } from "@/lib/constants";
-import { pageHead, projectStructuredData, SITE_NAME } from "@/lib/seo";
+import {
+    breadcrumbStructuredData,
+    pageHead,
+    projectStructuredData,
+    SITE_NAME,
+} from "@/lib/seo";
 
 export const getStaticPaths = () =>
     PROJECTS.map((project) => ({
@@ -18,7 +23,14 @@ if (!project) {
 const head = pageHead({
     description: project.description,
     path: `/projects/${project.slug}`,
-    structuredData: projectStructuredData(project),
+    structuredData: [
+        projectStructuredData(project),
+        breadcrumbStructuredData([
+            { name: "Home", path: "/" },
+            { name: "Projects", path: "/projects" },
+            { name: project.name, path: `/projects/${project.slug}` },
+        ]),
+    ],
     title: `${project.name} · ${SITE_NAME}`,
 });
 ---

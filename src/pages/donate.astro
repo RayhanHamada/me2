@@ -5,11 +5,27 @@ import {
     DONATE_PAGE,
     DONATION_CHANNELS,
 } from "@/lib/constants";
-import { pageHead, SITE_NAME } from "@/lib/seo";
+import {
+    breadcrumbStructuredData,
+    pageHead,
+    SITE_NAME,
+    webPageStructuredData,
+} from "@/lib/seo";
 
 const head = pageHead({
     description: DONATE_DESCRIPTION,
     path: "/donate",
+    structuredData: [
+        webPageStructuredData({
+            description: DONATE_DESCRIPTION,
+            name: `Donate · ${SITE_NAME}`,
+            path: "/donate",
+        }),
+        breadcrumbStructuredData([
+            { name: "Home", path: "/" },
+            { name: "Donate", path: "/donate" },
+        ]),
+    ],
     title: `Donate · ${SITE_NAME}`,
 });
 ---
@@ -107,6 +123,7 @@ const head = pageHead({
                             <span
                                 class="donation-card-blurb donation-address-text"
                                 data-address-text
+                                aria-live="polite"
                                 data-copied-label="Copied to clipboard"
                             >
                                 {channel.address}

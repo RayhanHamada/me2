@@ -10,10 +10,12 @@
         "themeColor": "#303030",
         "ogImage": "/og.png",
         "notFoundTitle": "Page not found",
-        "notFoundDescription": "The page you are looking for does not exist."
+        "notFoundDescription": "The page you are looking for does not exist.",
+        "ogImageWidth": 1200,
+        "ogImageHeight": 630
     },
     "profile": {
-        "avatarUrl": "https://avatars.githubusercontent.com/u/40117807?v=4",
+        "avatarUrl": "/avatar.jpg",
         "cvUrl": "https://1drv.ms/b/c/f11c1b7853061089/ESgzleqbZT1KogRIVAJc6tIBhEtLtBX2qw875pkns8PQpg?e=atlkiw",
         "socialLinks": [
             {
@@ -29,7 +31,7 @@
         ]
     },
     "donate": {
-        "description": "Support Rayhan Hamada — GitHub Sponsors, Ko-fi, Trakteer, BTC, ETH, SOL.",
+        "description": "Support Rayhan Hamada — GitHub Sponsors, Ko-fi, or BTC, ETH, and SOL.",
         "page": {
             "headline": "~/donate",
             "tagline": "Be the reason I say “fuck it, we ball.”",

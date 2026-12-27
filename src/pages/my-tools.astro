@@ -5,7 +5,12 @@ import {
     TOOLS_DESCRIPTION,
     TOOLS_PAGE,
 } from "@/lib/constants";
-import { pageHead, SITE_NAME } from "@/lib/seo";
+import {
+    breadcrumbStructuredData,
+    pageHead,
+    SITE_NAME,
+    webPageStructuredData,
+} from "@/lib/seo";
 
 const hostOf = (url: string) => new URL(url).hostname.replace("www.", "");
 
@@ -24,6 +29,17 @@ const CATEGORY_STARTS = TOOL_CATEGORIES.map((_, categoryIndex) =>
 const head = pageHead({
     description: TOOLS_DESCRIPTION,
     path: "/my-tools",
+    structuredData: [
+        webPageStructuredData({
+            description: TOOLS_DESCRIPTION,
+            name: `Tools I Use · ${SITE_NAME}`,
+            path: "/my-tools",
+        }),
+        breadcrumbStructuredData([
+            { name: "Home", path: "/" },
+            { name: "Tools", path: "/my-tools" },
+        ]),
+    ],
     title: `Tools I Use · ${SITE_NAME}`,
 });
 ---

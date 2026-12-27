@@ -19,6 +19,19 @@ const readString = (value: unknown, key: string): string => {
     return field;
 };
 
+const readNumber = (value: unknown, key: string): number => {
+    if (!isRecord(value) || typeof value[key] !== "number") {
+        throw new Error(`site.json: expected "${key}" to be a number.`);
+    }
+
+    const field = value[key];
+    if (typeof field !== "number") {
+        throw new TypeError(`site.json: expected "${key}" to be a number.`);
+    }
+
+    return field;
+};
+
 const readStringArray = (value: unknown, key: string): string[] => {
     if (!isRecord(value) || !Array.isArray(value[key])) {
         throw new Error(`site.json: expected "${key}" to be an array.`);
@@ -57,6 +70,8 @@ export interface SiteConfig {
     notFoundDescription: string;
     notFoundTitle: string;
     ogImage: string;
+    ogImageHeight: number;
+    ogImageWidth: number;
     role: string;
     themeColor: string;
     url: string;
@@ -155,6 +170,8 @@ const readSiteConfig = (value: unknown): SiteConfig => ({
     notFoundDescription: readString(value, "notFoundDescription"),
     notFoundTitle: readString(value, "notFoundTitle"),
     ogImage: readString(value, "ogImage"),
+    ogImageHeight: readNumber(value, "ogImageHeight"),
+    ogImageWidth: readNumber(value, "ogImageWidth"),
     role: readString(value, "role"),
     themeColor: readString(value, "themeColor"),
     url: readString(value, "url"),

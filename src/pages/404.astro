@@ -5,6 +5,7 @@ import { pageHead, SITE_NAME } from "@/lib/seo";
 
 const head = pageHead({
     description: SITE.notFoundDescription,
+    noindex: true,
     path: "/404",
     title: `${SITE.notFoundTitle} · ${SITE_NAME}`,
 });
