@@ -1,4 +1,4 @@
-import { bindings, defineConfig } from "cf/config";
+import { defineConfig } from "cf/config";
 
 export default defineConfig({
     worker: {
@@ -6,10 +6,6 @@ export default defineConfig({
             notFoundHandling: "404-page",
         },
         compatibilityDate: "2025-09-02",
-        compatibilityFlags: ["nodejs_compat"],
-        env: {
-            BUN_VERSION: bindings.text("1.3.4"),
-        },
         name: "me2",
     },
 });
