@@ -4,11 +4,11 @@ This project uses **Ultracite**, a zero-config preset that enforces strict code 
 
 ## Quick Reference
 
-- **Format and fix**: `vp check --fix` (or `bun run fix`)
-- **Check everything**: `vp check` (or `bun run check`)
-- **Run tests**: `vp test run` (or `bun run test`)
+- **Format and fix**: `vp check --fix` (or `pnpm fix`)
+- **Check everything**: `vp check` (or `pnpm check`)
+- **Run tests**: `vp test run` (or `pnpm test`)
 
-`vp check` formats with Oxfmt, lints with type-aware Oxlint rules, and type-checks with tsrs in one pass. `bun run test` uses the same Vitest run as `vp test run`.
+`vp check` formats with Oxfmt, lints with type-aware Oxlint rules, and type-checks with tsrs in one pass. `pnpm test` uses the same Vitest run as `vp test run`.
 
 ## Before finishing
 
@@ -133,7 +133,7 @@ Oxlint + Oxfmt's linter will catch most issues automatically. Focus your attenti
 
 ---
 
-Most formatting and common issues are automatically fixed by Oxlint + Oxfmt. Run `bun x ultracite fix` before committing to ensure compliance.
+Most formatting and common issues are automatically fixed by Oxlint + Oxfmt. Run `pnpm exec ultracite fix` before committing to ensure compliance.
 
 ## Agent skills
 
