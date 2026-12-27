@@ -1,11 +1,14 @@
 ---
 import BaseLayout from "@/layouts/base-layout.astro";
-import { DONATE_PAGE, DONATION_CHANNELS } from "@/lib/constants";
+import {
+    DONATE_DESCRIPTION,
+    DONATE_PAGE,
+    DONATION_CHANNELS,
+} from "@/lib/constants";
 import { pageHead, SITE_NAME } from "@/lib/seo";
 
 const head = pageHead({
-    description:
-        "Support Rayhan Hamada — GitHub Sponsors, Ko-fi, Trakteer, BTC, ETH, SOL.",
+    description: DONATE_DESCRIPTION,
     path: "/donate",
     title: `Donate · ${SITE_NAME}`,
 });

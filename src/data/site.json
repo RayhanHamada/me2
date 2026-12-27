@@ -1,0 +1,350 @@
+{
+    "site": {
+        "url": "https://rayhanhamada.my.id",
+        "name": "Rayhan Hamada",
+        "fullName": "Muhammad Rayhan Hamada Budiman",
+        "role": "Software Engineer",
+        "description": "Personal site of Muhammad Rayhan Hamada Budiman, software engineer. Projects he has shipped, the tools he uses daily, and how to support his work.",
+        "language": "en",
+        "locale": "en_US",
+        "themeColor": "#303030",
+        "ogImage": "/og.png",
+        "notFoundTitle": "Page not found",
+        "notFoundDescription": "The page you are looking for does not exist."
+    },
+    "profile": {
+        "avatarUrl": "https://avatars.githubusercontent.com/u/40117807?v=4",
+        "cvUrl": "https://1drv.ms/b/c/f11c1b7853061089/ESgzleqbZT1KogRIVAJc6tIBhEtLtBX2qw875pkns8PQpg?e=atlkiw",
+        "socialLinks": [
+            {
+                "name": "GitHub",
+                "url": "https://github.com/RayhanHamada",
+                "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg"
+            },
+            {
+                "name": "LinkedIn",
+                "url": "https://www.linkedin.com/in/muhammad-rayhan-hamada-budiman-033021194/",
+                "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg"
+            }
+        ]
+    },
+    "donate": {
+        "description": "Support Rayhan Hamada — GitHub Sponsors, Ko-fi, Trakteer, BTC, ETH, SOL.",
+        "page": {
+            "headline": "~/donate",
+            "tagline": "Be the reason I say “fuck it, we ball.”",
+            "backLabel": "cd ~/"
+        },
+        "channels": [
+            {
+                "kind": "link",
+                "name": "GitHub Sponsors",
+                "url": "https://github.com/sponsors/RayhanHamada",
+                "blurb": "Recurring support, right where the code lives"
+            },
+            {
+                "kind": "link",
+                "name": "Ko-fi",
+                "url": "https://ko-fi.com/J3J13V9O7",
+                "blurb": "Buy me a coffee, no account needed"
+            },
+            {
+                "kind": "address",
+                "name": "Bitcoin",
+                "symbol": "BTC",
+                "glyph": "₿",
+                "address": "bc1qyqg8yz8jansp7kt2t8r8h6gwyah8m3swmffs3w",
+                "blurb": "The original. On-chain, no middlemen"
+            },
+            {
+                "kind": "address",
+                "name": "Ethereum",
+                "symbol": "ETH",
+                "glyph": "Ξ",
+                "address": "0xEe2CfF2fD2EF405348cdA75B48CE9090634e8A0F",
+                "blurb": "Funds my gas bill, among other things"
+            },
+            {
+                "kind": "address",
+                "name": "Solana",
+                "symbol": "SOL",
+                "glyph": "◎",
+                "address": "59pg2v1jbtxY1JhGobp2z9Tizf8KNmc2czkcqWSXEykC",
+                "blurb": "Fast and cheap, straight to my wallet"
+            }
+        ]
+    },
+    "tools": {
+        "description": "The development tools and stack Rayhan Hamada reaches for every day, from React and TanStack to Postgres, Docker and Cloudflare Workers.",
+        "page": {
+            "headline": "ls ~/tools",
+            "tagline": "The stack I reach for every day.",
+            "backLabel": "cd ~/"
+        },
+        "categories": [
+            {
+                "name": "Editors & Terminal",
+                "tools": [
+                    {
+                        "name": "VS Code",
+                        "description": "Daily driver for TypeScript and React work.",
+                        "glyph": "🔵",
+                        "link": {
+                            "kind": "page",
+                            "url": "https://code.visualstudio.com"
+                        }
+                    },
+                    {
+                        "name": "tmux",
+                        "description": "Detachable sessions that survive every ssh drop.",
+                        "glyph": "🧩",
+                        "link": {
+                            "kind": "repo",
+                            "url": "https://github.com/tmux/tmux"
+                        }
+                    }
+                ]
+            },
+            {
+                "name": "Languages & Runtime",
+                "tools": [
+                    {
+                        "name": "Bun",
+                        "description": "One runtime for packages, bundling, and tests.",
+                        "glyph": "🥟",
+                        "link": {
+                            "kind": "page",
+                            "url": "https://bun.sh"
+                        }
+                    },
+                    {
+                        "name": "Node.js",
+                        "description": "The runtime everything else runs on.",
+                        "glyph": "🟢",
+                        "link": {
+                            "kind": "page",
+                            "url": "https://nodejs.org"
+                        }
+                    },
+                    {
+                        "name": "TypeScript",
+                        "description": "Types that catch bugs before runtime.",
+                        "glyph": "🔷",
+                        "link": {
+                            "kind": "page",
+                            "url": "https://www.typescriptlang.org"
+                        }
+                    }
+                ]
+            },
+            {
+                "name": "Frontend & Styling",
+                "tools": [
+                    {
+                        "name": "React",
+                        "description": "Component model for everything I ship.",
+                        "glyph": "⚛️",
+                        "link": {
+                            "kind": "page",
+                            "url": "https://react.dev"
+                        }
+                    },
+                    {
+                        "name": "TanStack",
+                        "description": "Router, Query, Start — typed end to end.",
+                        "glyph": "🧭",
+                        "link": {
+                            "kind": "page",
+                            "url": "https://tanstack.com"
+                        }
+                    },
+                    {
+                        "name": "Tailwind CSS",
+                        "description": "Utility-first CSS without the bikeshedding.",
+                        "glyph": "🎨",
+                        "link": {
+                            "kind": "page",
+                            "url": "https://tailwindcss.com"
+                        }
+                    }
+                ]
+            },
+            {
+                "name": "Build & Testing",
+                "tools": [
+                    {
+                        "name": "Vite",
+                        "description": "Instant dev server, fast production builds.",
+                        "glyph": "⚡",
+                        "link": {
+                            "kind": "page",
+                            "url": "https://vite.dev"
+                        }
+                    },
+                    {
+                        "name": "Vitest",
+                        "description": "Unit tests sharing the same Vite config.",
+                        "glyph": "🧪",
+                        "link": {
+                            "kind": "page",
+                            "url": "https://vitest.dev"
+                        }
+                    },
+                    {
+                        "name": "Playwright",
+                        "description": "End-to-end browser tests that rarely flake.",
+                        "glyph": "🎭",
+                        "link": {
+                            "kind": "page",
+                            "url": "https://playwright.dev"
+                        }
+                    }
+                ]
+            },
+            {
+                "name": "Data & Databases",
+                "tools": [
+                    {
+                        "name": "PostgreSQL",
+                        "description": "The default database for anything serious.",
+                        "glyph": "🐘",
+                        "link": {
+                            "kind": "page",
+                            "url": "https://www.postgresql.org"
+                        }
+                    },
+                    {
+                        "name": "Drizzle ORM",
+                        "description": "Type-safe SQL with zero magic.",
+                        "glyph": "💧",
+                        "link": {
+                            "kind": "page",
+                            "url": "https://orm.drizzle.team"
+                        }
+                    }
+                ]
+            },
+            {
+                "name": "Infrastructure",
+                "tools": [
+                    {
+                        "name": "Docker",
+                        "description": "Reproducible environments everywhere.",
+                        "glyph": "🐳",
+                        "link": {
+                            "kind": "page",
+                            "url": "https://www.docker.com"
+                        }
+                    },
+                    {
+                        "name": "Cloudflare Workers",
+                        "description": "Edge compute, storage, and deploys.",
+                        "glyph": "☁️",
+                        "link": {
+                            "kind": "page",
+                            "url": "https://workers.cloudflare.com"
+                        }
+                    }
+                ]
+            },
+            {
+                "name": "Version Control",
+                "tools": [
+                    {
+                        "name": "Git",
+                        "description": "Branch, rebase, bisect — the safety net.",
+                        "glyph": "🌳",
+                        "link": {
+                            "kind": "page",
+                            "url": "https://git-scm.com"
+                        }
+                    },
+                    {
+                        "name": "GitHub",
+                        "description": "Code, reviews, CI, and issues in one place.",
+                        "glyph": "🐙",
+                        "link": {
+                            "kind": "page",
+                            "url": "https://github.com/RayhanHamada"
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    "projects": {
+        "description": "Software projects Rayhan Hamada has built and shipped: company profile websites, field-force mobile apps, and a national data marketplace.",
+        "page": {
+            "headline": "ls ~/projects",
+            "tagline": "Things I've built and shipped.",
+            "backLabel": "cd ~/"
+        },
+        "items": [
+            {
+                "name": "Djavacoal Indonesia",
+                "slug": "djavacoal-indonesia",
+                "kicker": "Company profile website",
+                "description": "Company profile website for CV Djavacoal Indonesia, a coconut shisha and BBQ charcoal briquette manufacturer and exporter. Built through Nirmadinata with an admin dashboard for the site's data and content, plus SEO groundwork on the company's pages.",
+                "tags": ["Company profile", "Admin dashboard", "SEO"],
+                "theme": {
+                    "accent": "#f97316",
+                    "monogram": "DI"
+                },
+                "destination": "https://djavacoal.com",
+                "brandNote": "Wordmark, palette and product shots for the charcoal line — the write-up lands here."
+            },
+            {
+                "name": "Lubis Santosa & Partners Law Firm Website",
+                "slug": "lubis-santosa-partners",
+                "kicker": "Law firm website",
+                "description": "Website for Lubis Santosa & Partners, an Indonesian law firm founded in 1986. The site presents the firm's practice groups, its partners and associates, and its publications.",
+                "tags": ["Company profile"],
+                "theme": {
+                    "accent": "#c9a227",
+                    "monogram": "LSM"
+                },
+                "destination": "https://www.lsmlaw.co.id",
+                "brandNote": "Wordmark, typographic system and firm collateral — the write-up lands here."
+            },
+            {
+                "name": "iFocus Mobile",
+                "slug": "ifocus-mobile",
+                "kicker": "Field-force mobile app",
+                "description": "Mobile app for Dexa's field force, letting medical representatives track and maintain medical product catalogues. Frontend work in React Native at PT GUE Ecosystem, including tracing and fixing critical issues on production devices.",
+                "tags": ["React Native", "Frontend", "Production support"],
+                "theme": {
+                    "accent": "#e11d48",
+                    "monogram": "iF"
+                },
+                "destination": "https://play.google.com/store/apps/details?id=com.ifocus.android",
+                "brandNote": "App icon, catalogue screens and field-force flows — the write-up lands here."
+            },
+            {
+                "name": "Teman Bumil",
+                "slug": "teman-bumil",
+                "kicker": "Pregnancy & parenting platform",
+                "description": "Platform of pregnancy information and community for expecting parents. Worked across the backend and frontend in Golang and TypeScript, sliced the UI designs into React, and helped launch Teman Bumil Website 1.0, used by thousands of parents.",
+                "tags": ["Golang", "TypeScript", "React"],
+                "theme": {
+                    "accent": "#ec4899",
+                    "monogram": "TB"
+                },
+                "destination": "https://www.temanbumil.com",
+                "brandNote": "Illustration set, content templates and campaign screens — the write-up lands here."
+            },
+            {
+                "name": "Nusa Data Marketplace",
+                "slug": "nusa-data-marketplace",
+                "kicker": "Data marketplace",
+                "description": "Indonesia's first multi-industry data marketplace, where organisations source and transact datasets. Shipped features in Nuxt 2, Vue and TypeScript, and integrated the marketplace with its existing REST API services.",
+                "tags": ["Nuxt 2", "Vue", "TypeScript", "REST API"],
+                "theme": {
+                    "accent": "#0ea5e9",
+                    "monogram": "ND"
+                },
+                "destination": "https://akarintidata.com",
+                "brandNote": "Product UI, data-visualisation language and deck system — the write-up lands here."
+            }
+        ]
+    }
+}

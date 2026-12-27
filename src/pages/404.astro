@@ -1,11 +1,12 @@
 ---
 import BaseLayout from "@/layouts/base-layout.astro";
+import { SITE } from "@/lib/constants";
 import { pageHead, SITE_NAME } from "@/lib/seo";
 
 const head = pageHead({
-    description: "The page you are looking for does not exist.",
+    description: SITE.notFoundDescription,
     path: "/404",
-    title: `Page not found · ${SITE_NAME}`,
+    title: `${SITE.notFoundTitle} · ${SITE_NAME}`,
 });
 ---
 
@@ -17,7 +18,7 @@ const head = pageHead({
             <span class="donation-prompt-cursor" aria-hidden="true"></span>
         </p>
 
-        <h1 class="donation-headline">page not found</h1>
+        <h1 class="donation-headline">{SITE.notFoundTitle}</h1>
         <p class="donation-tagline">This page does not exist or has moved.</p>
 
         <a class="donation-back-link" href="/">

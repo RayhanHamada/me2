@@ -1,19 +1,18 @@
 import type { Project } from "@/lib/constants";
-import { avatarURL, links, PROJECTS } from "@/lib/constants";
+import { avatarURL, links, PROJECTS, SITE } from "@/lib/constants";
 
 /** Production origin. Every canonical, OG URL and sitemap entry hangs off it. */
-export const SITE_URL = "https://rayhanhamada.my.id";
+export const SITE_URL = SITE.url;
 
-export const SITE_NAME = "Rayhan Hamada";
+export const SITE_NAME = SITE.name;
 
-export const SITE_ROLE = "Software Engineer";
+export const SITE_ROLE = SITE.role;
 
-export const SITE_DESCRIPTION =
-    "Personal site of Muhammad Rayhan Hamada Budiman, software engineer. Projects he has shipped, the tools he uses daily, and how to support his work.";
+export const SITE_DESCRIPTION = SITE.description;
 
 export const SITE_TITLE = `${SITE_NAME} — ${SITE_ROLE}`;
 
-const SOCIAL_CARD = `${SITE_URL}/og.png`;
+const SOCIAL_CARD = `${SITE_URL}${SITE.ogImage}`;
 const SOCIAL_CARD_ALT = `${SITE_NAME}, ${SITE_ROLE}`;
 const PERSON_ID = `${SITE_URL}/#person`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
@@ -98,7 +97,7 @@ const SITE_GRAPH: JsonLd = {
             "@id": WEBSITE_ID,
             "@type": "WebSite",
             description: SITE_DESCRIPTION,
-            inLanguage: "en",
+            inLanguage: SITE.language,
             name: SITE_NAME,
             publisher: { "@id": PERSON_ID },
             url: `${SITE_URL}/`,
@@ -109,7 +108,7 @@ const SITE_GRAPH: JsonLd = {
             alternateName: SITE_NAME,
             image: avatarURL,
             jobTitle: SITE_ROLE,
-            name: "Muhammad Rayhan Hamada Budiman",
+            name: SITE.fullName,
             sameAs: links.map((entry) => entry.link),
             url: `${SITE_URL}/`,
         },
@@ -130,7 +129,7 @@ export const siteHead = (): PageHead => ({
     meta: [
         { charSet: "utf-8" },
         { content: "width=device-width, initial-scale=1", name: "viewport" },
-        { content: "#303030", name: "theme-color" },
+        { content: SITE.themeColor, name: "theme-color" },
         { title: SITE_TITLE },
         { content: SITE_DESCRIPTION, name: "description" },
         { content: SITE_TITLE, property: "og:title" },
@@ -138,7 +137,7 @@ export const siteHead = (): PageHead => ({
         { content: "website", property: "og:type" },
         { content: SITE_URL, property: "og:url" },
         { content: SITE_NAME, property: "og:site_name" },
-        { content: "en_US", property: "og:locale" },
+        { content: SITE.locale, property: "og:locale" },
         ...OG_IMAGE_META,
         ...twitterMeta(SITE_TITLE, SITE_DESCRIPTION),
     ],
@@ -176,7 +175,7 @@ export const pageHead = ({
             { content: "website", property: "og:type" },
             { content: url, property: "og:url" },
             { content: SITE_NAME, property: "og:site_name" },
-            { content: "en_US", property: "og:locale" },
+            { content: SITE.locale, property: "og:locale" },
             ...OG_IMAGE_META,
             ...twitterMeta(title, description),
         ],

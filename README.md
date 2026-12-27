@@ -50,7 +50,8 @@ pnpm deploy
 
 - `src/pages/` — static Astro pages and build-time endpoints (`install`, `sitemap.xml`)
 - `src/layouts/BaseLayout.astro` — shared document shell and head tags
-- `src/lib/constants.ts` — site content and configuration
+- `src/data/site.json` — all editable site content and configuration
+- `src/lib/constants.ts` — validated typed exports built from `site.json`
 - `src/lib/seo.ts` — metadata, structured data, sitemap and robots helpers
 - `src/styles.css` — Tailwind CSS styles
 - `src/scripts/omp-debian.sh` — the omp installer served at `/install`
