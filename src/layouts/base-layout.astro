@@ -1,0 +1,70 @@
+---
+import type { HeadMeta, PageHead } from "@/lib/seo";
+import { siteHead } from "@/lib/seo";
+
+import "../styles.css";
+
+interface Props {
+    head: PageHead;
+}
+
+const { head } = Astro.props;
+const { links: baseLinks, meta: baseMeta, scripts: baseScripts } = siteHead();
+
+const metaKey = (tag: HeadMeta) => {
+    if (tag.title !== undefined) {
+        return "title";
+    }
+    if (tag.charSet !== undefined) {
+        return "charset";
+    }
+    if (tag.name !== undefined) {
+        return `name:${tag.name}`;
+    }
+    if (tag.property !== undefined) {
+        return `property:${tag.property}`;
+    }
+    return JSON.stringify(tag);
+};
+
+const mergedMeta = new Map<string, HeadMeta>();
+for (const tag of [...baseMeta, ...head.meta]) {
+    mergedMeta.set(metaKey(tag), tag);
+}
+
+const links = [...baseLinks, ...head.links];
+const meta = [...mergedMeta.values()];
+const scripts = [...baseScripts, ...head.scripts];
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        {meta.map((tag) => {
+            if (tag.title !== undefined) {
+                return <title>{tag.title}</title>;
+            }
+            if (tag.charSet !== undefined) {
+                return <meta charset={tag.charSet} />;
+            }
+            if (tag.name !== undefined) {
+                return <meta name={tag.name} content={tag.content} />;
+            }
+            if (tag.property !== undefined) {
+                return <meta property={tag.property} content={tag.content} />;
+            }
+            return null;
+        })}
+        {links.map((link) => (
+            <link rel={link.rel} href={link.href} sizes={link.sizes} />
+        ))}
+        {scripts.map((script) => (
+            <script type={script.type} is:inline set:html={script.children} />
+        ))}
+    </head>
+    <body>
+        <main class="relative flex w-full flex-col text-white md:px-15">
+            <slot />
+        </main>
+    </body>
+</html>

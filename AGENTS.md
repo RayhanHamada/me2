@@ -16,7 +16,7 @@ Run these from the repository root; each exits non-zero on failure:
 
 - `vp check` — formatting, lint, and TypeScript type checks.
 - `vp test run` — the full Vitest suite.
-- `vp build` — the production TanStack Start and Cloudflare build.
+- `pnpm build` — the production Astro static build.
 
 Run package scripts through `vpr <script>` (for example `vpr build`), and diagnose cached task misses with `vp run --dry-run --json <task>`.
 

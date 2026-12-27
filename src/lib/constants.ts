@@ -347,6 +347,8 @@ export interface Project {
     theme: ProjectTheme;
     /** Public destination where the project can be seen. */
     destination: string;
+    /** Placeholder copy describing the brand and design material. */
+    brandNote: string;
 }
 
 export const PROJECTS: Project[] = [
@@ -357,6 +359,8 @@ export const PROJECTS: Project[] = [
         kicker: "Company profile website",
         name: "Djavacoal Indonesia",
         slug: "djavacoal-indonesia",
+        brandNote:
+            "Wordmark, palette and product shots for the charcoal line — the write-up lands here.",
         tags: ["Company profile", "Admin dashboard", "SEO"],
         theme: { accent: "#f97316", monogram: "DI" },
     },
@@ -367,6 +371,8 @@ export const PROJECTS: Project[] = [
         kicker: "Law firm website",
         name: "Lubis Santosa & Partners Law Firm Website",
         slug: "lubis-santosa-partners",
+        brandNote:
+            "Wordmark, typographic system and firm collateral — the write-up lands here.",
         tags: ["Company profile"],
         theme: { accent: "#c9a227", monogram: "LSM" },
     },
@@ -378,6 +384,8 @@ export const PROJECTS: Project[] = [
         kicker: "Field-force mobile app",
         name: "iFocus Mobile",
         slug: "ifocus-mobile",
+        brandNote:
+            "App icon, catalogue screens and field-force flows — the write-up lands here.",
         tags: ["React Native", "Frontend", "Production support"],
         theme: { accent: "#e11d48", monogram: "iF" },
     },
@@ -388,6 +396,8 @@ export const PROJECTS: Project[] = [
         kicker: "Pregnancy & parenting platform",
         name: "Teman Bumil",
         slug: "teman-bumil",
+        brandNote:
+            "Illustration set, content templates and campaign screens — the write-up lands here.",
         tags: ["Golang", "TypeScript", "React"],
         theme: { accent: "#ec4899", monogram: "TB" },
     },
@@ -398,6 +408,8 @@ export const PROJECTS: Project[] = [
         kicker: "Data marketplace",
         name: "Nusa Data Marketplace",
         slug: "nusa-data-marketplace",
+        brandNote:
+            "Product UI, data-visualisation language and deck system — the write-up lands here.",
         tags: ["Nuxt 2", "Vue", "TypeScript", "REST API"],
         theme: { accent: "#0ea5e9", monogram: "ND" },
     },

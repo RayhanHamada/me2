@@ -1,0 +1,27 @@
+---
+import BaseLayout from "@/layouts/base-layout.astro";
+import { pageHead, SITE_NAME } from "@/lib/seo";
+
+const head = pageHead({
+    description: "The page you are looking for does not exist.",
+    path: "/404",
+    title: `Page not found · ${SITE_NAME}`,
+});
+---
+
+<BaseLayout head={head}>
+    <div class="flex w-full flex-col items-center px-5 pt-12 pb-20 md:pt-20">
+        <p class="donation-prompt">
+            <span class="donation-prompt-symbol">$</span>
+            cat ~/404
+            <span class="donation-prompt-cursor" aria-hidden="true"></span>
+        </p>
+
+        <h1 class="donation-headline">page not found</h1>
+        <p class="donation-tagline">This page does not exist or has moved.</p>
+
+        <a class="donation-back-link" href="/">
+            cd ~/
+        </a>
+    </div>
+</BaseLayout>

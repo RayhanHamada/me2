@@ -1,0 +1,96 @@
+---
+import BaseLayout from "@/layouts/base-layout.astro";
+import { PROJECTS } from "@/lib/constants";
+import { pageHead, projectStructuredData, SITE_NAME } from "@/lib/seo";
+
+export const getStaticPaths = () =>
+    PROJECTS.map((project) => ({
+        params: { slug: project.slug },
+    }));
+
+const { slug } = Astro.params;
+const project = PROJECTS.find((candidate) => candidate.slug === slug);
+
+if (!project) {
+    throw new Error(`No project for slug "${slug}".`);
+}
+
+const head = pageHead({
+    description: project.description,
+    path: `/projects/${project.slug}`,
+    structuredData: projectStructuredData(project),
+    title: `${project.name} · ${SITE_NAME}`,
+});
+---
+
+<BaseLayout head={head}>
+    <div
+        class={`project-page project-page--${project.slug}`}
+        style={`--project-accent: ${project.theme.accent}`}
+    >
+        <p class="donation-prompt">
+            <span class="donation-prompt-symbol">$</span>
+            cat ~/projects/{project.slug}
+            <span aria-hidden="true" class="donation-prompt-cursor"></span>
+        </p>
+
+        <section class="project-hero">
+            <span aria-hidden="true" class="project-monogram">
+                {project.theme.monogram}
+            </span>
+            <h1 class="project-name">{project.name}</h1>
+            <p class="project-kicker">{project.kicker}</p>
+        </section>
+
+        <p class="project-description">{project.description}</p>
+
+        <ul class="project-tags">
+            {project.tags.map((tag) => (
+                <li class="project-tag">{tag}</li>
+            ))}
+        </ul>
+
+        <a
+            class="project-visit"
+            href={project.destination}
+            rel="noreferrer noopener"
+            target="_blank"
+        >
+            {new URL(project.destination).hostname.replace("www.", "")}
+            <svg
+                aria-hidden="true"
+                class="size-4"
+                fill="none"
+                height="24"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="24"
+                xmlns="http://www.w3.org/2000/svg"
+            >
+                <path d="M15 3h6v6" />
+                <path d="M10 14 21 3" />
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+            </svg>
+        </a>
+
+        <section class="project-brand">
+            <h2 class="project-brand-title">
+                <span aria-hidden="true" class="project-brand-hash">
+                    #
+                </span>
+                brand &amp; design
+            </h2>
+            <div class="project-brand-body">
+                <span aria-hidden="true" class="project-swatch"></span>
+                <p class="project-brand-note">{project.brandNote}</p>
+            </div>
+        </section>
+
+        <a class="donation-back-link" href="/projects">
+            cd ~/projects
+        </a>
+    </div>
+</BaseLayout>

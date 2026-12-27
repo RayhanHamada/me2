@@ -1,0 +1,142 @@
+---
+import BaseLayout from "@/layouts/base-layout.astro";
+import { TOOL_CATEGORIES, TOOLS_PAGE } from "@/lib/constants";
+import { pageHead, SITE_NAME } from "@/lib/seo";
+
+const TOOLS_DESCRIPTION =
+    "The development tools and stack Rayhan Hamada reaches for every day, from React and TanStack to Postgres, Docker and Cloudflare Workers.";
+
+const hostOf = (url: string) => new URL(url).hostname.replace("www.", "");
+
+const TOTAL_TOOLS = TOOL_CATEGORIES.reduce(
+    (count, category) => count + category.tools.length,
+    0
+);
+
+const CATEGORY_STARTS = TOOL_CATEGORIES.map((_, categoryIndex) =>
+    TOOL_CATEGORIES.slice(0, categoryIndex).reduce(
+        (count, category) => count + category.tools.length,
+        0
+    )
+);
+
+const head = pageHead({
+    description: TOOLS_DESCRIPTION,
+    path: "/my-tools",
+    title: `Tools I Use · ${SITE_NAME}`,
+});
+---
+
+<BaseLayout head={head}>
+    <div class="flex w-full flex-col items-center px-5 pt-12 pb-20 md:pt-20">
+        <p class="donation-prompt">
+            <span class="donation-prompt-symbol">$</span>
+            {TOOLS_PAGE.headline}
+            <span aria-hidden="true" class="donation-prompt-cursor"></span>
+        </p>
+
+        <h1 class="donation-headline">my tools</h1>
+        <p class="donation-tagline">{TOOLS_PAGE.tagline}</p>
+
+        <div class="tools-categories">
+            {TOOL_CATEGORIES.map((category, categoryIndex) => (
+                <section>
+                    <h2 class="tools-category-title">
+                        <span aria-hidden="true" class="tools-category-hash">
+                            #
+                        </span>
+                        {category.name}
+                    </h2>
+                    <div class="tools-grid">
+                        {category.tools.map((tool, toolIndex) => (
+                            <a
+                                class="tools-card"
+                                href={tool.link.url}
+                                rel="noreferrer noopener"
+                                style={`animation-delay: ${
+                                    (CATEGORY_STARTS[categoryIndex] +
+                                        toolIndex) *
+                                    45
+                                }ms`}
+                                target="_blank"
+                            >
+                                <span
+                                    aria-hidden="true"
+                                    class="tools-card-icon"
+                                >
+                                    {tool.glyph}
+                                </span>
+                                <span class="tools-card-body">
+                                    <span class="tools-card-name">
+                                        {tool.name}
+                                    </span>
+                                    <span class="tools-card-desc">
+                                        {tool.description}
+                                    </span>
+                                    <span class="tools-card-meta">
+                                        {tool.link.kind === "repo" ? (
+                                            <svg
+                                                aria-hidden="true"
+                                                class="size-3.5"
+                                                fill="none"
+                                                height="24"
+                                                stroke="currentColor"
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                stroke-width="2"
+                                                viewBox="0 0 24 24"
+                                                width="24"
+                                                xmlns="http://www.w3.org/2000/svg"
+                                            >
+                                                <line
+                                                    x1="6"
+                                                    x2="6"
+                                                    y1="3"
+                                                    y2="15"
+                                                />
+                                                <circle cx="18" cy="6" r="3" />
+                                                <circle cx="6" cy="18" r="3" />
+                                                <path d="M18 9a9 9 0 0 1-9 9" />
+                                            </svg>
+                                        ) : (
+                                            <svg
+                                                aria-hidden="true"
+                                                class="size-3.5"
+                                                fill="none"
+                                                height="24"
+                                                stroke="currentColor"
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                stroke-width="2"
+                                                viewBox="0 0 24 24"
+                                                width="24"
+                                                xmlns="http://www.w3.org/2000/svg"
+                                            >
+                                                <circle
+                                                    cx="12"
+                                                    cy="12"
+                                                    r="10"
+                                                />
+                                                <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                                                <path d="M2 12h20" />
+                                            </svg>
+                                        )}
+                                        {hostOf(tool.link.url)}
+                                    </span>
+                                </span>
+                            </a>
+                        ))}
+                    </div>
+                </section>
+            ))}
+        </div>
+
+        <p class="donation-footnote">
+            {TOTAL_TOOLS} tools, each one earned its place.
+        </p>
+
+        <a class="donation-back-link" href="/">
+            {TOOLS_PAGE.backLabel}
+        </a>
+    </div>
+</BaseLayout>

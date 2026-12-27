@@ -35,13 +35,13 @@ jobs:
               run: vp test run
 
             - name: Build
-              run: vp exec cf build
+              run: pnpm build
 
             - name: Validate deploy
-              run: vp exec cf deploy --prebuilt --dry-run
+              run: pnpm exec cf deploy ./dist --dry-run
 
             - name: Deploy
-              run: vp exec cf deploy --prebuilt
+              run: pnpm exec cf deploy ./dist
               env:
                   CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
                   CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
