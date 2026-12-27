@@ -39,7 +39,7 @@ jobs:
               run: pnpm exec cf deploy ./dist --dry-run
 
             - name: Deploy
-              run: pnpm exec cf deploy ./dist
+              run: pnpm exec cf deploy ./dist --force
               env:
                   CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
                   CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
