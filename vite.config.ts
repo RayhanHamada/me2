@@ -13,11 +13,7 @@ import vitest from "ultracite/oxlint/vitest";
 import type { Plugin } from "vite-plus";
 import { defineConfig, lazyPlugins } from "vite-plus";
 
-const ignorePatterns = [
-    ".agents/**",
-    "AGENTS.md",
-    "**/routeTree.gen.ts",
-] as string[];
+const ignorePatterns = ["AGENTS.md", "**/routeTree.gen.ts"] as string[];
 
 const config = defineConfig({
     staged: {
