@@ -1,0 +1,317 @@
+---
+import BaseLayout from "@/layouts/base-layout.astro";
+import {
+    DONATE_DESCRIPTION,
+    DONATE_PAGE,
+    DONATION_CHANNELS,
+} from "@/lib/constants";
+import {
+    breadcrumbStructuredData,
+    pageHead,
+    SITE_NAME,
+    webPageStructuredData,
+} from "@/lib/seo";
+
+const head = pageHead({
+    description: DONATE_DESCRIPTION,
+    path: "/donate",
+    structuredData: [
+        webPageStructuredData({
+            description: DONATE_DESCRIPTION,
+            name: `Donate · ${SITE_NAME}`,
+            path: "/donate",
+        }),
+        breadcrumbStructuredData([
+            { name: "Home", path: "/" },
+            { name: "Donate", path: "/donate" },
+        ]),
+    ],
+    title: `Donate · ${SITE_NAME}`,
+});
+---
+
+<BaseLayout head={head}>
+    <div class="flex w-full flex-col items-center px-5 pt-12 pb-20 md:pt-20">
+        <div aria-hidden="true" data-confetti-layer></div>
+
+        <p class="donation-prompt">
+            <span class="donation-prompt-symbol">$</span>
+            {DONATE_PAGE.headline}
+            <span class="donation-prompt-cursor" aria-hidden="true"></span>
+        </p>
+
+        <h1 class="donation-headline">buy me a coffee?</h1>
+        <p class="donation-tagline">{DONATE_PAGE.tagline}</p>
+
+        <div class="donation-channel-grid">
+            {DONATION_CHANNELS.map((channel) =>
+                channel.kind === "link" ? (
+                    <a
+                        class="donation-card"
+                        data-confetti-origin
+                        href={channel.url}
+                        rel="noreferrer noopener"
+                        target="_blank"
+                    >
+                        <span class="donation-card-icon" aria-hidden="true">
+                            <svg
+                                class="size-5"
+                                fill="none"
+                                height="24"
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                viewBox="0 0 24 24"
+                                width="24"
+                                xmlns="http://www.w3.org/2000/svg"
+                            >
+                                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                            </svg>
+                        </span>
+                        <span class="donation-card-body">
+                            <span class="donation-card-name">
+                                {channel.name}
+                            </span>
+                            <span class="donation-card-blurb">
+                                {channel.blurb}
+                            </span>
+                        </span>
+                        <svg
+                            aria-hidden="true"
+                            class="donation-card-chevron size-4"
+                            fill="none"
+                            height="24"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            viewBox="0 0 24 24"
+                            width="24"
+                            xmlns="http://www.w3.org/2000/svg"
+                        >
+                            <path d="M15 3h6v6" />
+                            <path d="M10 14 21 3" />
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                        </svg>
+                    </a>
+                ) : channel.kind === "embed" ? (
+                    <iframe
+                        class="w-full rounded-xl border-none bg-[#f9f9f9] p-1"
+                        height="712"
+                        sandbox="allow-scripts"
+                        src={channel.src}
+                        title={channel.name}
+                    />
+                ) : (
+                    <button
+                        class="donation-card"
+                        data-address={channel.address}
+                        data-confetti-origin
+                        type="button"
+                    >
+                        <span class="donation-card-icon" aria-hidden="true">
+                            {channel.glyph}
+                        </span>
+                        <span class="donation-card-body">
+                            <span class="donation-card-name">
+                                {channel.name}
+                                <span class="donation-card-ticker">
+                                    {channel.symbol}
+                                </span>
+                            </span>
+                            <span
+                                class="donation-card-blurb donation-address-text"
+                                data-address-text
+                                aria-live="polite"
+                                data-copied-label="Copied to clipboard"
+                            >
+                                {channel.address}
+                            </span>
+                        </span>
+                        <span class="donation-card-chevron" aria-hidden="true">
+                            <svg
+                                class="size-4"
+                                data-copy-icon
+                                fill="none"
+                                height="24"
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                viewBox="0 0 24 24"
+                                width="24"
+                                xmlns="http://www.w3.org/2000/svg"
+                            >
+                                <rect
+                                    width="14"
+                                    height="14"
+                                    x="8"
+                                    y="8"
+                                    rx="2"
+                                    ry="2"
+                                />
+                                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                            </svg>
+                            <svg
+                                class="hidden size-4"
+                                data-check-icon
+                                fill="none"
+                                height="24"
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                viewBox="0 0 24 24"
+                                width="24"
+                                xmlns="http://www.w3.org/2000/svg"
+                            >
+                                <path d="M20 6 9 17l-5-5" />
+                            </svg>
+                        </span>
+                    </button>
+                )
+            )}
+        </div>
+
+        <p class="donation-footnote">
+            Every channel above goes straight to me. Terima kasih!
+        </p>
+
+        <a class="donation-back-link" href="/">
+            {DONATE_PAGE.backLabel}
+        </a>
+    </div>
+</BaseLayout>
+
+<script>
+    const CONFETTI_COLORS = [
+        "#f5c518",
+        "#a78bfa",
+        "#22d3ee",
+        "#f472b6",
+        "#4ade80",
+    ];
+    const CONFETTI_PARTICLES_PER_BURST = 32;
+    const CONFETTI_LIFETIME_MS = 1400;
+    const CLIPBOARD_RESET_MS = 2000;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const confettiLayer = document.querySelector<HTMLElement>(
+        "[data-confetti-layer]"
+    );
+
+    const fireConfetti = (originX: number, originY: number) => {
+        if (reducedMotion.matches || !confettiLayer) {
+            return;
+        }
+
+        const particles: HTMLElement[] = [];
+
+        for (let index = 0; index < CONFETTI_PARTICLES_PER_BURST; index += 1) {
+            const particle = document.createElement("span");
+            const angle = Math.random() * Math.PI * 2;
+            const velocity = 80 + Math.random() * 140;
+            const size = 4 + Math.random() * 5;
+            const rotation = Math.random() * 360;
+            const color =
+                CONFETTI_COLORS[
+                    Math.floor(Math.random() * CONFETTI_COLORS.length)
+                ] ?? CONFETTI_COLORS[0];
+
+            particle.className = "donation-confetti";
+            particle.style.setProperty("--angle", `${angle}rad`);
+            particle.style.setProperty("--velocity", `${velocity}px`);
+            particle.style.left = `${originX}px`;
+            particle.style.top = `${originY}px`;
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            particle.style.backgroundColor = color;
+            particle.style.rotate = `${rotation}deg`;
+
+            confettiLayer.append(particle);
+            particles.push(particle);
+        }
+
+        window.setTimeout(() => {
+            for (const particle of particles) {
+                particle.remove();
+            }
+        }, CONFETTI_LIFETIME_MS);
+    };
+
+    for (const origin of document.querySelectorAll<HTMLElement>(
+        "[data-confetti-origin]"
+    )) {
+        origin.addEventListener("click", () => {
+            const rect = origin.getBoundingClientRect();
+            fireConfetti(
+                rect.left + rect.width / 2,
+                rect.top + rect.height / 2
+            );
+        });
+    }
+
+    for (const button of document.querySelectorAll<HTMLButtonElement>(
+        "button[data-address]"
+    )) {
+        let resetTimer: number | undefined;
+
+        button.addEventListener("click", () => {
+            const { address } = button.dataset;
+
+            if (!address) {
+                return;
+            }
+
+            const copy = async () => {
+                try {
+                    await navigator.clipboard.writeText(address);
+                } catch {
+                    return;
+                }
+
+                const label = button.querySelector<HTMLElement>(
+                    "[data-address-text]"
+                );
+                const copyIcon =
+                    button.querySelector<HTMLElement>("[data-copy-icon]");
+                const checkIcon =
+                    button.querySelector<HTMLElement>("[data-check-icon]");
+
+                if (label) {
+                    label.textContent =
+                        label.dataset.copiedLabel ?? "Copied to clipboard";
+                    label.classList.remove("donation-address-text");
+                    label.classList.add("donation-blurb-copied");
+                }
+
+                copyIcon?.classList.add("hidden");
+                checkIcon?.classList.remove("hidden");
+
+                if (resetTimer !== undefined) {
+                    window.clearTimeout(resetTimer);
+                }
+
+                resetTimer = window.setTimeout(() => {
+                    if (label) {
+                        label.textContent = address;
+                        label.classList.add("donation-address-text");
+                        label.classList.remove("donation-blurb-copied");
+                    }
+
+                    copyIcon?.classList.remove("hidden");
+                    checkIcon?.classList.add("hidden");
+                }, CLIPBOARD_RESET_MS);
+
+                const rect = button.getBoundingClientRect();
+                fireConfetti(
+                    rect.left + rect.width / 2,
+                    rect.top + rect.height / 2
+                );
+            };
+
+            copy().catch(() => null);
+        });
+    }
+</script>

@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid #34d399;
+    outline-offset: 2px;
+}
+
 body {
     @apply m-0;
     @apply bg-[#303030];
@@ -111,7 +117,13 @@ body {
     @apply flex size-10 shrink-0 items-center justify-center rounded-lg bg-white/10 text-lg font-semibold text-white;
 }
 
-.donation-card-body {
+.donation-card-a:focus-visible,
+button:focus-visible {
+    outline: 2px solid #34d399;
+    outline-offset: 2px;
+}
+
+body {
     @apply flex min-w-0 flex-1 flex-col;
 }
 
@@ -195,7 +207,13 @@ body {
     @apply bg-emerald-400/15;
 }
 
-.tools-card-body {
+.tools-card-a:focus-visible,
+button:focus-visible {
+    outline: 2px solid #34d399;
+    outline-offset: 2px;
+}
+
+body {
     @apply flex min-w-0 flex-1 flex-col;
 }
 
@@ -336,7 +354,13 @@ body {
     @apply h-px flex-1 bg-white/10;
 }
 
-.project-brand-body {
+.project-brand-a:focus-visible,
+button:focus-visible {
+    outline: 2px solid #34d399;
+    outline-offset: 2px;
+}
+
+body {
     @apply flex items-start gap-4 rounded-xl border border-white/10 bg-white/5 px-4 py-4;
 }
 

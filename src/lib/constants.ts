@@ -1,31 +1,93 @@
-// Donation channels — replace PLACEHOLDER values before deploying.
+// Editable site content lives in `src/data/site.json`; this module validates
+// it into typed exports at build time so the pages never read raw JSON shapes.
 
-export const links = [
-    {
-        link: "https://github.com/RayhanHamada",
-        logo: "github/github-original",
-        name: "GitHub",
-    },
-    {
-        link: "https://www.linkedin.com/in/muhammad-rayhan-hamada-budiman-033021194/",
-        logo: "linkedin/linkedin-original",
-        name: "LinkedIn",
-    },
-].map((e) => ({
-    ...e,
-    logo: `https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${e.logo}.svg`,
-}));
+import siteData from "@/data/site.json";
 
-export const CVURL =
-    "https://1drv.ms/b/c/f11c1b7853061089/ESgzleqbZT1KogRIVAJc6tIBhEtLtBX2qw875pkns8PQpg?e=atlkiw";
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+    typeof value === "object" && value !== null;
 
-export const markdownResumeURL =
-    "https://raw.githubusercontent.com/RayhanHamada/me/main/packages/resume/readme.md";
+const readString = (value: unknown, key: string): string => {
+    if (!isRecord(value) || typeof value[key] !== "string") {
+        throw new Error(`site.json: expected "${key}" to be a string.`);
+    }
 
-export const avatarURL = "https://avatars.githubusercontent.com/u/40117807?v=4";
+    const field = value[key];
+    if (typeof field !== "string") {
+        throw new TypeError(`site.json: expected "${key}" to be a string.`);
+    }
 
-export const cvEmbedURL =
-    "https://1drv.ms/b/c/f11c1b7853061089/IQQoM5Xqm2U9SqIESFQCXOrSARl3GEf7-Y0FvKjx3wrxFcQ";
+    return field;
+};
+
+const readNumber = (value: unknown, key: string): number => {
+    if (!isRecord(value) || typeof value[key] !== "number") {
+        throw new Error(`site.json: expected "${key}" to be a number.`);
+    }
+
+    const field = value[key];
+    if (typeof field !== "number") {
+        throw new TypeError(`site.json: expected "${key}" to be a number.`);
+    }
+
+    return field;
+};
+
+const readStringArray = (value: unknown, key: string): string[] => {
+    if (!isRecord(value) || !Array.isArray(value[key])) {
+        throw new Error(`site.json: expected "${key}" to be an array.`);
+    }
+
+    const field = value[key];
+    if (
+        !Array.isArray(field) ||
+        !field.every((item) => typeof item === "string")
+    ) {
+        throw new Error(`site.json: expected "${key}" to be a string array.`);
+    }
+
+    return field;
+};
+
+const readObjectArray = (value: unknown, key: string): unknown[] => {
+    if (!isRecord(value) || !Array.isArray(value[key])) {
+        throw new Error(`site.json: expected "${key}" to be an array.`);
+    }
+
+    const field = value[key];
+    if (!Array.isArray(field)) {
+        throw new TypeError(`site.json: expected "${key}" to be an array.`);
+    }
+
+    return field;
+};
+
+export interface SiteConfig {
+    description: string;
+    fullName: string;
+    language: string;
+    locale: string;
+    name: string;
+    notFoundDescription: string;
+    notFoundTitle: string;
+    ogImage: string;
+    ogImageHeight: number;
+    ogImageWidth: number;
+    role: string;
+    themeColor: string;
+    url: string;
+}
+
+export interface SocialLink {
+    link: string;
+    logo: string;
+    name: string;
+}
+
+export interface PageCopy {
+    backLabel: string;
+    headline: string;
+    tagline: string;
+}
 
 export interface LinkChannel {
     kind: "link";
@@ -41,63 +103,18 @@ export interface EmbeddedChannel {
     src: string;
 }
 
+export type AddressSymbol = "BTC" | "ETH" | "SOL";
+
 export interface AddressChannel {
     kind: "address";
     name: string;
-    symbol: "BTC" | "ETH" | "SOL";
+    symbol: AddressSymbol;
     glyph: string;
     address: string;
     blurb: string;
 }
 
 export type DonationChannel = LinkChannel | EmbeddedChannel | AddressChannel;
-
-export const DONATION_CHANNELS: DonationChannel[] = [
-    {
-        blurb: "Recurring support, right where the code lives",
-        kind: "link",
-        name: "GitHub Sponsors",
-        url: "https://github.com/sponsors/RayhanHamada",
-    },
-    {
-        blurb: "Buy me a coffee, no account needed",
-        kind: "link",
-        name: "Ko-fi",
-        url: "https://ko-fi.com/J3J13V9O7",
-    },
-    {
-        address: "bc1qyqg8yz8jansp7kt2t8r8h6gwyah8m3swmffs3w",
-        blurb: "The original. On-chain, no middlemen",
-        glyph: "₿",
-        kind: "address",
-        name: "Bitcoin",
-        symbol: "BTC",
-    },
-    {
-        address: "0xEe2CfF2fD2EF405348cdA75B48CE9090634e8A0F",
-        blurb: "Funds my gas bill, among other things",
-        glyph: "Ξ",
-        kind: "address",
-        name: "Ethereum",
-        symbol: "ETH",
-    },
-    {
-        address: "59pg2v1jbtxY1JhGobp2z9Tizf8KNmc2czkcqWSXEykC",
-        blurb: "Fast and cheap, straight to my wallet",
-        glyph: "◎",
-        kind: "address",
-        name: "Solana",
-        symbol: "SOL",
-    },
-];
-
-export const DONATE_PAGE = {
-    backLabel: "cd ~/",
-    headline: "~/donate",
-    tagline: "Be the reason I say “fuck it, we ball.”",
-};
-
-// Development tools — hardcoded by design. Edit freely, nothing else reads this.
 
 /** Where a tool link points: at the tool's source repository or at its own page. */
 export type ToolLinkKind = "repo" | "page";
@@ -122,213 +139,6 @@ export interface ToolCategory {
     tools: Tool[];
 }
 
-export const TOOL_CATEGORIES: ToolCategory[] = [
-    {
-        name: "Editors & Terminal",
-        tools: [
-            {
-                description: "Daily driver for TypeScript and React work.",
-                glyph: "🔵",
-                link: {
-                    kind: "page",
-                    url: "https://code.visualstudio.com",
-                },
-                name: "VS Code",
-            },
-            {
-                description: "Detachable sessions that survive every ssh drop.",
-                glyph: "🧩",
-                link: {
-                    kind: "repo",
-                    url: "https://github.com/tmux/tmux",
-                },
-                name: "tmux",
-            },
-        ],
-    },
-    {
-        name: "Languages & Runtime",
-        tools: [
-            {
-                description: "One runtime for packages, bundling, and tests.",
-                glyph: "🥟",
-                link: {
-                    kind: "page",
-                    url: "https://bun.sh",
-                },
-                name: "Bun",
-            },
-            {
-                description: "The runtime everything else runs on.",
-                glyph: "🟢",
-                link: {
-                    kind: "page",
-                    url: "https://nodejs.org",
-                },
-                name: "Node.js",
-            },
-            {
-                description: "Types that catch bugs before runtime.",
-                glyph: "🔷",
-                link: {
-                    kind: "page",
-                    url: "https://www.typescriptlang.org",
-                },
-                name: "TypeScript",
-            },
-        ],
-    },
-    {
-        name: "Frontend & Styling",
-        tools: [
-            {
-                description: "Component model for everything I ship.",
-                glyph: "⚛️",
-                link: {
-                    kind: "page",
-                    url: "https://react.dev",
-                },
-                name: "React",
-            },
-            {
-                description: "Router, Query, Start — typed end to end.",
-                glyph: "🧭",
-                link: {
-                    kind: "page",
-                    url: "https://tanstack.com",
-                },
-                name: "TanStack",
-            },
-            {
-                description: "Utility-first CSS without the bikeshedding.",
-                glyph: "🎨",
-                link: {
-                    kind: "page",
-                    url: "https://tailwindcss.com",
-                },
-                name: "Tailwind CSS",
-            },
-        ],
-    },
-    {
-        name: "Build & Testing",
-        tools: [
-            {
-                description: "Instant dev server, fast production builds.",
-                glyph: "⚡",
-                link: {
-                    kind: "page",
-                    url: "https://vite.dev",
-                },
-                name: "Vite",
-            },
-            {
-                description: "Unit tests sharing the same Vite config.",
-                glyph: "🧪",
-                link: {
-                    kind: "page",
-                    url: "https://vitest.dev",
-                },
-                name: "Vitest",
-            },
-            {
-                description: "End-to-end browser tests that rarely flake.",
-                glyph: "🎭",
-                link: {
-                    kind: "page",
-                    url: "https://playwright.dev",
-                },
-                name: "Playwright",
-            },
-        ],
-    },
-    {
-        name: "Data & Databases",
-        tools: [
-            {
-                description: "The default database for anything serious.",
-                glyph: "🐘",
-                link: {
-                    kind: "page",
-                    url: "https://www.postgresql.org",
-                },
-                name: "PostgreSQL",
-            },
-            {
-                description: "Type-safe SQL with zero magic.",
-                glyph: "💧",
-                link: {
-                    kind: "page",
-                    url: "https://orm.drizzle.team",
-                },
-                name: "Drizzle ORM",
-            },
-        ],
-    },
-    {
-        name: "Infrastructure",
-        tools: [
-            {
-                description: "Reproducible environments everywhere.",
-                glyph: "🐳",
-                link: {
-                    kind: "page",
-                    url: "https://www.docker.com",
-                },
-                name: "Docker",
-            },
-            {
-                description: "Edge compute, storage, and deploys.",
-                glyph: "☁️",
-                link: {
-                    kind: "page",
-                    url: "https://workers.cloudflare.com",
-                },
-                name: "Cloudflare Workers",
-            },
-        ],
-    },
-    {
-        name: "Version Control",
-        tools: [
-            {
-                description: "Branch, rebase, bisect — the safety net.",
-                glyph: "🌳",
-                link: {
-                    kind: "page",
-                    url: "https://git-scm.com",
-                },
-                name: "Git",
-            },
-            {
-                description: "Code, reviews, CI, and issues in one place.",
-                glyph: "🐙",
-                link: {
-                    kind: "page",
-                    url: "https://github.com/RayhanHamada",
-                },
-                name: "GitHub",
-            },
-        ],
-    },
-];
-
-export const TOOLS_PAGE = {
-    backLabel: "cd ~/",
-    headline: "ls ~/tools",
-    tagline: "The stack I reach for every day.",
-};
-
-// Projects — hardcoded by design. Edit freely, nothing else reads this.
-
-/** URL segment for a project's own page. */
-export type ProjectSlug =
-    | "djavacoal-indonesia"
-    | "ifocus-mobile"
-    | "lubis-santosa-partners"
-    | "nusa-data-marketplace"
-    | "teman-bumil";
-
 export interface ProjectTheme {
     /** Accent colour that themes the project's own page. */
     accent: string;
@@ -339,7 +149,7 @@ export interface ProjectTheme {
 export interface Project {
     name: string;
     /** Path segment for the project's own page. */
-    slug: ProjectSlug;
+    slug: string;
     /** One-line category shown under the project name. */
     kicker: string;
     description: string;
@@ -347,70 +157,175 @@ export interface Project {
     theme: ProjectTheme;
     /** Public destination where the project can be seen. */
     destination: string;
+    /** Copy describing the brand and design material. */
+    brandNote: string;
 }
 
-export const PROJECTS: Project[] = [
-    {
-        description:
-            "Company profile website for CV Djavacoal Indonesia, a coconut shisha and BBQ charcoal briquette manufacturer and exporter. Built through Nirmadinata with an admin dashboard for the site's data and content, plus SEO groundwork on the company's pages.",
-        destination: "https://djavacoal.com",
-        kicker: "Company profile website",
-        name: "Djavacoal Indonesia",
-        slug: "djavacoal-indonesia",
-        tags: ["Company profile", "Admin dashboard", "SEO"],
-        theme: { accent: "#f97316", monogram: "DI" },
-    },
-    {
-        description:
-            "Website for Lubis Santosa & Partners, an Indonesian law firm founded in 1986. The site presents the firm's practice groups, its partners and associates, and its publications.",
-        destination: "https://www.lsmlaw.co.id",
-        kicker: "Law firm website",
-        name: "Lubis Santosa & Partners Law Firm Website",
-        slug: "lubis-santosa-partners",
-        tags: ["Company profile"],
-        theme: { accent: "#c9a227", monogram: "LSM" },
-    },
-    {
-        description:
-            "Mobile app for Dexa's field force, letting medical representatives track and maintain medical product catalogues. Frontend work in React Native at PT GUE Ecosystem, including tracing and fixing critical issues on production devices.",
-        destination:
-            "https://play.google.com/store/apps/details?id=com.ifocus.android",
-        kicker: "Field-force mobile app",
-        name: "iFocus Mobile",
-        slug: "ifocus-mobile",
-        tags: ["React Native", "Frontend", "Production support"],
-        theme: { accent: "#e11d48", monogram: "iF" },
-    },
-    {
-        description:
-            "Platform of pregnancy information and community for expecting parents. Worked across the backend and frontend in Golang and TypeScript, sliced the UI designs into React, and helped launch Teman Bumil Website 1.0, used by thousands of parents.",
-        destination: "https://www.temanbumil.com",
-        kicker: "Pregnancy & parenting platform",
-        name: "Teman Bumil",
-        slug: "teman-bumil",
-        tags: ["Golang", "TypeScript", "React"],
-        theme: { accent: "#ec4899", monogram: "TB" },
-    },
-    {
-        description:
-            "Indonesia's first multi-industry data marketplace, where organisations source and transact datasets. Shipped features in Nuxt 2, Vue and TypeScript, and integrated the marketplace with its existing REST API services.",
-        destination: "https://akarintidata.com",
-        kicker: "Data marketplace",
-        name: "Nusa Data Marketplace",
-        slug: "nusa-data-marketplace",
-        tags: ["Nuxt 2", "Vue", "TypeScript", "REST API"],
-        theme: { accent: "#0ea5e9", monogram: "ND" },
-    },
-];
+const readSiteConfig = (value: unknown): SiteConfig => ({
+    description: readString(value, "description"),
+    fullName: readString(value, "fullName"),
+    language: readString(value, "language"),
+    locale: readString(value, "locale"),
+    name: readString(value, "name"),
+    notFoundDescription: readString(value, "notFoundDescription"),
+    notFoundTitle: readString(value, "notFoundTitle"),
+    ogImage: readString(value, "ogImage"),
+    ogImageHeight: readNumber(value, "ogImageHeight"),
+    ogImageWidth: readNumber(value, "ogImageWidth"),
+    role: readString(value, "role"),
+    themeColor: readString(value, "themeColor"),
+    url: readString(value, "url"),
+});
 
-export const PROJECTS_PAGE = {
-    backLabel: "cd ~/",
-    headline: "ls ~/projects",
-    tagline: "Things I've built and shipped.",
+const readPageCopy = (value: unknown): PageCopy => ({
+    backLabel: readString(value, "backLabel"),
+    headline: readString(value, "headline"),
+    tagline: readString(value, "tagline"),
+});
+
+const readSymbol = (value: unknown): AddressSymbol => {
+    if (value === "BTC" || value === "ETH" || value === "SOL") {
+        return value;
+    }
+
+    throw new Error(
+        `site.json: unsupported address symbol "${String(value)}".`
+    );
 };
 
-/** The project behind a slug. Each project template passes its own literal slug. */
-export const projectBySlug = (slug: ProjectSlug): Project => {
+const readDonationChannel = (value: unknown): DonationChannel => {
+    if (!isRecord(value)) {
+        throw new Error("site.json: each donation channel must be an object.");
+    }
+
+    const kind = readString(value, "kind");
+    const name = readString(value, "name");
+
+    if (kind === "link") {
+        return {
+            blurb: readString(value, "blurb"),
+            kind,
+            name,
+            url: readString(value, "url"),
+        };
+    }
+
+    if (kind === "embed") {
+        return {
+            kind,
+            name,
+            src: readString(value, "src"),
+        };
+    }
+
+    if (kind === "address") {
+        return {
+            address: readString(value, "address"),
+            blurb: readString(value, "blurb"),
+            glyph: readString(value, "glyph"),
+            kind,
+            name,
+            symbol: readSymbol(value.symbol),
+        };
+    }
+
+    throw new Error(`site.json: unsupported donation channel kind "${kind}".`);
+};
+
+const readToolLink = (value: unknown): ToolLink => {
+    const kind = readString(value, "kind");
+
+    if (kind !== "repo" && kind !== "page") {
+        throw new Error(`site.json: unsupported tool link kind "${kind}".`);
+    }
+
+    return {
+        kind,
+        url: readString(value, "url"),
+    };
+};
+
+const readTool = (value: unknown): Tool => ({
+    description: readString(value, "description"),
+    glyph: readString(value, "glyph"),
+    link: readToolLink(isRecord(value) ? value.link : undefined),
+    name: readString(value, "name"),
+});
+
+const readToolCategory = (value: unknown): ToolCategory => ({
+    name: readString(value, "name"),
+    tools: readObjectArray(value, "tools").map(readTool),
+});
+
+const readProject = (value: unknown): Project => {
+    if (!isRecord(value)) {
+        throw new Error("site.json: each project must be an object.");
+    }
+
+    const { theme } = value;
+
+    return {
+        brandNote: readString(value, "brandNote"),
+        description: readString(value, "description"),
+        destination: readString(value, "destination"),
+        kicker: readString(value, "kicker"),
+        name: readString(value, "name"),
+        slug: readString(value, "slug"),
+        tags: readStringArray(value, "tags"),
+        theme: {
+            accent: readString(theme, "accent"),
+            monogram: readString(theme, "monogram"),
+        },
+    };
+};
+
+export const SITE = readSiteConfig(siteData.site);
+
+export const avatarURL = readString(siteData.profile, "avatarUrl");
+
+export const CVURL = readString(siteData.profile, "cvUrl");
+
+export const links: SocialLink[] = readObjectArray(
+    siteData.profile,
+    "socialLinks"
+).map((entry) => ({
+    link: readString(entry, "url"),
+    logo: readString(entry, "logo"),
+    name: readString(entry, "name"),
+}));
+
+export const DONATE_DESCRIPTION = readString(siteData.donate, "description");
+
+export const DONATE_PAGE = readPageCopy(siteData.donate.page);
+
+export const DONATION_CHANNELS: DonationChannel[] = readObjectArray(
+    siteData.donate,
+    "channels"
+).map(readDonationChannel);
+
+export const TOOLS_DESCRIPTION = readString(siteData.tools, "description");
+
+export const TOOLS_PAGE = readPageCopy(siteData.tools.page);
+
+export const TOOL_CATEGORIES: ToolCategory[] = readObjectArray(
+    siteData.tools,
+    "categories"
+).map(readToolCategory);
+
+export const PROJECTS_DESCRIPTION = readString(
+    siteData.projects,
+    "description"
+);
+
+export const PROJECTS_PAGE = readPageCopy(siteData.projects.page);
+
+export const PROJECTS: Project[] = readObjectArray(
+    siteData.projects,
+    "items"
+).map(readProject);
+
+/** The project behind a slug. */
+export const projectBySlug = (slug: string): Project => {
     const project = PROJECTS.find((candidate) => candidate.slug === slug);
 
     if (!project) {

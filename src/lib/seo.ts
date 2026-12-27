@@ -1,22 +1,23 @@
 import type { Project } from "@/lib/constants";
-import { avatarURL, links, PROJECTS } from "@/lib/constants";
+import { avatarURL, links, PROJECTS, SITE } from "@/lib/constants";
 
-/** Production origin. Every canonical, OG URL and sitemap entry hangs off it. */
-export const SITE_URL = "https://rayhanhamada.my.id";
+/** Production origin, normalized without a trailing slash. */
+export const SITE_URL = SITE.url.replace(/\/+$/u, "");
 
-export const SITE_NAME = "Rayhan Hamada";
+export const SITE_NAME = SITE.name;
 
-export const SITE_ROLE = "Software Engineer";
+export const SITE_ROLE = SITE.role;
 
-export const SITE_DESCRIPTION =
-    "Personal site of Muhammad Rayhan Hamada Budiman, software engineer. Projects he has shipped, the tools he uses daily, and how to support his work.";
+export const SITE_DESCRIPTION = SITE.description;
 
 export const SITE_TITLE = `${SITE_NAME} — ${SITE_ROLE}`;
 
-const SOCIAL_CARD = `${SITE_URL}/og.png`;
+const SOCIAL_CARD = `${SITE_URL}${SITE.ogImage}`;
 const SOCIAL_CARD_ALT = `${SITE_NAME}, ${SITE_ROLE}`;
 const PERSON_ID = `${SITE_URL}/#person`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
+const ROBOTS_DIRECTIVES =
+    "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
 
 type JsonLdValue = JsonLd | JsonLdValue[] | boolean | null | number | string;
 
@@ -27,9 +28,12 @@ export interface JsonLd {
 
 /** A `link` tag contributed by the SEO layer. */
 export interface HeadLink {
+    as?: string;
     href: string;
+    hreflang?: string;
     rel: string;
     sizes?: string;
+    type?: string;
 }
 
 /** A `meta` tag contributed by the SEO layer. `title` sets the document title. */
@@ -77,8 +81,8 @@ const jsonLdScript = (jsonLd: JsonLd): HeadScript => ({
 
 const OG_IMAGE_META: HeadMeta[] = [
     { content: SOCIAL_CARD, property: "og:image" },
-    { content: "1200", property: "og:image:height" },
-    { content: "630", property: "og:image:width" },
+    { content: String(SITE.ogImageHeight), property: "og:image:height" },
+    { content: String(SITE.ogImageWidth), property: "og:image:width" },
     { content: SOCIAL_CARD_ALT, property: "og:image:alt" },
 ];
 
@@ -90,7 +94,7 @@ const twitterMeta = (title: string, description: string): HeadMeta[] => [
     { content: SOCIAL_CARD_ALT, name: "twitter:image:alt" },
 ];
 
-/** Site-wide entity graph, emitted on every page by the root route. */
+/** Site-wide entity graph, emitted on every page by the layout. */
 const SITE_GRAPH: JsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -98,20 +102,21 @@ const SITE_GRAPH: JsonLd = {
             "@id": WEBSITE_ID,
             "@type": "WebSite",
             description: SITE_DESCRIPTION,
-            inLanguage: "en",
+            inLanguage: SITE.language,
             name: SITE_NAME,
             publisher: { "@id": PERSON_ID },
-            url: `${SITE_URL}/`,
+            url: absoluteURL("/"),
         },
         {
             "@id": PERSON_ID,
             "@type": "Person",
             alternateName: SITE_NAME,
-            image: avatarURL,
+            description: SITE_DESCRIPTION,
+            image: absoluteURL(avatarURL),
             jobTitle: SITE_ROLE,
-            name: "Muhammad Rayhan Hamada Budiman",
+            name: SITE.fullName,
             sameAs: links.map((entry) => entry.link),
-            url: `${SITE_URL}/`,
+            url: absoluteURL("/"),
         },
     ],
 };
@@ -123,14 +128,22 @@ const SITE_GRAPH: JsonLd = {
  */
 export const siteHead = (): PageHead => ({
     links: [
-        { href: "/favicon.ico", rel: "icon" },
+        { href: "/favicon.ico", rel: "icon", type: "image/x-icon" },
         { href: "/logo192.png", rel: "apple-touch-icon", sizes: "192x192" },
         { href: "/manifest.json", rel: "manifest" },
+        {
+            href: "/sitemap.xml",
+            rel: "sitemap",
+            type: "application/xml",
+        },
     ],
     meta: [
         { charSet: "utf-8" },
         { content: "width=device-width, initial-scale=1", name: "viewport" },
-        { content: "#303030", name: "theme-color" },
+        { content: SITE.themeColor, name: "theme-color" },
+        { content: "dark", name: "color-scheme" },
+        { content: SITE.fullName, name: "author" },
+        { content: ROBOTS_DIRECTIVES, name: "robots" },
         { title: SITE_TITLE },
         { content: SITE_DESCRIPTION, name: "description" },
         { content: SITE_TITLE, property: "og:title" },
@@ -138,7 +151,7 @@ export const siteHead = (): PageHead => ({
         { content: "website", property: "og:type" },
         { content: SITE_URL, property: "og:url" },
         { content: SITE_NAME, property: "og:site_name" },
-        { content: "en_US", property: "og:locale" },
+        { content: SITE.locale, property: "og:locale" },
         ...OG_IMAGE_META,
         ...twitterMeta(SITE_TITLE, SITE_DESCRIPTION),
     ],
@@ -150,58 +163,109 @@ interface PageHeadOptions {
     description: string;
     /** Route path, e.g. `/projects`. Drives the canonical and `og:url`. */
     path: string;
-    structuredData?: JsonLd;
+    structuredData?: JsonLd | JsonLd[];
+    /** Keeps the page out of search indexes (404s, utility routes). */
+    noindex?: boolean;
 }
 
 /**
- * Head tags for one page. Canonicals live here and never on the root route:
- * the head layer concatenates `links` from every match, so a root canonical
- * would ship a second, wrong one on every page.
+ * Head tags for one page. Canonicals live here and never on the site head:
+ * only real pages should expose a canonical URL.
  */
 export const pageHead = ({
     title,
     description,
     path,
     structuredData,
+    noindex = false,
 }: PageHeadOptions): PageHead => {
     const url = absoluteURL(path);
+    let nodes: JsonLd[] = [];
+    if (structuredData) {
+        nodes = Array.isArray(structuredData)
+            ? structuredData
+            : [structuredData];
+    }
 
     return {
-        links: [{ href: url, rel: "canonical" }],
+        links: noindex ? [] : [{ href: url, rel: "canonical" }],
         meta: [
             { title },
             { content: description, name: "description" },
+            ...(noindex
+                ? [{ content: "noindex, nofollow", name: "robots" }]
+                : []),
             { content: title, property: "og:title" },
             { content: description, property: "og:description" },
             { content: "website", property: "og:type" },
             { content: url, property: "og:url" },
             { content: SITE_NAME, property: "og:site_name" },
-            { content: "en_US", property: "og:locale" },
+            { content: SITE.locale, property: "og:locale" },
             ...OG_IMAGE_META,
             ...twitterMeta(title, description),
         ],
-        scripts: structuredData ? [jsonLdScript(structuredData)] : [],
+        scripts: nodes.map(jsonLdScript),
     };
 };
 
 /** Ties the homepage to the person node, so the two read as one entity. */
 export const profileStructuredData = (): JsonLd => ({
     "@context": "https://schema.org",
-    "@id": `${SITE_URL}/#webpage`,
+    "@id": `${absoluteURL("/")}#webpage`,
     "@type": "ProfilePage",
     about: { "@id": PERSON_ID },
     description: SITE_DESCRIPTION,
     isPartOf: { "@id": WEBSITE_ID },
     mainEntity: { "@id": PERSON_ID },
     name: SITE_TITLE,
-    url: `${SITE_URL}/`,
+    url: absoluteURL("/"),
 });
+
+/** Generic webpage node for secondary pages. */
+export const webPageStructuredData = ({
+    name,
+    description,
+    path,
+}: {
+    name: string;
+    description: string;
+    path: string;
+}): JsonLd => ({
+    "@context": "https://schema.org",
+    "@id": `${absoluteURL(path)}#webpage`,
+    "@type": "WebPage",
+    about: { "@id": PERSON_ID },
+    description,
+    isPartOf: { "@id": WEBSITE_ID },
+    name,
+    url: absoluteURL(path),
+});
+
+/** Breadcrumb trail for a page nested below the homepage. */
+export const breadcrumbStructuredData = (
+    items: { name: string; path: string }[]
+): JsonLd => {
+    const lastItem = items.at(-1);
+
+    return {
+        "@context": "https://schema.org",
+        "@id": `${absoluteURL(lastItem?.path ?? "/")}#breadcrumb`,
+        "@type": "BreadcrumbList",
+        itemListElement: items.map((item, index) => ({
+            "@type": "ListItem",
+            item: absoluteURL(item.path),
+            name: item.name,
+            position: index + 1,
+        })),
+    };
+};
 
 /** The projects index as an ordered list of the project pages on this site. */
 export const projectsStructuredData = (description: string): JsonLd => ({
     "@context": "https://schema.org",
     "@id": `${absoluteURL("/projects")}#webpage`,
     "@type": "CollectionPage",
+    about: { "@id": PERSON_ID },
     description,
     isPartOf: { "@id": WEBSITE_ID },
     mainEntity: {
@@ -224,9 +288,12 @@ export const projectStructuredData = (project: Project): JsonLd => ({
     "@type": "CreativeWork",
     creator: { "@id": PERSON_ID },
     description: project.description,
+    genre: project.kicker,
+    inLanguage: SITE.language,
     keywords: project.tags.join(", "),
     name: project.name,
-    url: project.destination,
+    sameAs: project.destination,
+    url: absoluteURL(`/projects/${project.slug}`),
 });
 
 /**
@@ -241,5 +308,16 @@ export const sitemapXml = () =>
             (path) => `  <url><loc>${absoluteURL(path)}</loc></url>`
         ),
         "</urlset>",
+        "",
+    ].join("\n");
+
+/** Crawl rules, generated from the same origin as the sitemap. */
+export const robotsTxt = () =>
+    [
+        "User-agent: *",
+        "Allow: /",
+        "Disallow: /install",
+        "",
+        `Sitemap: ${absoluteURL("/sitemap.xml")}`,
         "",
     ].join("\n");
